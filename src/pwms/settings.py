@@ -49,7 +49,9 @@ else:
 # Security headers
 SECURE_SSL_REDIRECT = config("SECURE_SSL_REDIRECT", default=False, cast=bool)
 SECURE_HSTS_SECONDS = config("SECURE_HSTS_SECONDS", default=31536000, cast=int)
-SECURE_HSTS_INCLUDE_SUBDOMAINS = config("SECURE_HSTS_INCLUDE_SUBDOMAINS", default=True, cast=bool)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = config(
+    "SECURE_HSTS_INCLUDE_SUBDOMAINS", default=True, cast=bool
+)
 SECURE_HSTS_PRELOAD = config("SECURE_HSTS_PRELOAD", default=True, cast=bool)
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_BROWSER_XSS_FILTER = True
@@ -135,12 +137,12 @@ MIDDLEWARE = [
 ]
 
 # if SERVER == "DEV" or DEBUG:
-    # Remove the CSP middleware for local development
-    # MIDDLEWARE = [
-    #     m for m in MIDDLEWARE if m != "csp.middleware.CSPMiddleware"
-    # ]
-    # Or simply skip installing the app
-    # INSTALLED_APPS = [app for app in INSTALLED_APPS if app != "csp"]
+# Remove the CSP middleware for local development
+# MIDDLEWARE = [
+#     m for m in MIDDLEWARE if m != "csp.middleware.CSPMiddleware"
+# ]
+# Or simply skip installing the app
+# INSTALLED_APPS = [app for app in INSTALLED_APPS if app != "csp"]
 
 # External (partner) API
 #
