@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 
 import ldap
+from csp.constants import NONCE, SELF
 from decouple import Csv, config
 from django_auth_ldap.config import LDAPSearch
 
@@ -63,23 +64,23 @@ SESSION_COOKIE_SAMESITE = config("SESSION_COOKIE_SAMESITE", default="Lax")
 # Content Security Policy (django-csp) - new format
 CONTENT_SECURITY_POLICY = {
     "DIRECTIVES": {
-        "base-uri": ("'self'",),
-        "connect-src": ("'self'",),
-        "default-src": ("'self'",),
-        "font-src": ("'self'", "data:", "https://use.typekit.net"),
-        "form-action": ("'self'",),
+        "base-uri": (SELF,),
+        "connect-src": (SELF,),
+        "default-src": (SELF,),
+        "font-src": (SELF, "data:", "https://use.typekit.net"),
+        "form-action": (SELF,),
         "frame-ancestors": ("'none'",),
-        "img-src": ("'self'", "data:", "https://p.typekit.net"),
-        "manifest-src": ("'self'",),
+        "img-src": (SELF, "data:", "https://p.typekit.net"),
+        "manifest-src": (SELF,),
         "object-src": ("'none'",),
-        "script-src": ("'self'", "'nonce'"),
+        "script-src": (SELF, NONCE),
         "style-src": (
-            "'self'",
-            "'nonce'",
+            SELF,
+            NONCE,
             "https://use.typekit.net",
             "https://p.typekit.net",
         ),
-        "worker-src": ("'self'",),
+        "worker-src": (SELF,),
         "style-src-attr": ["'unsafe-inline'"],
         "script-src-attr": ["'unsafe-inline'"],  # only until the handlers are rewritten
     }
@@ -90,18 +91,18 @@ if SERVER == "DEV" or DEBUG:
     # Relax the policy for local development
     CONTENT_SECURITY_POLICY = {
         "DIRECTIVES": {
-            "default-src": ("'self'", "'unsafe-inline'", "'unsafe-eval'", "*"),
-            "script-src": ("'self'", "'unsafe-inline'", "'unsafe-eval'", "*"),
-            "style-src": ("'self'", "'unsafe-inline'", "*"),
-            "img-src": ("'self'", "data:", "*"),
-            "font-src": ("'self'", "data:", "*"),
-            "connect-src": ("'self'", "*"),
-            "frame-ancestors": ("'self'",),
+            "default-src": (SELF, "'unsafe-inline'", "'unsafe-eval'", "*"),
+            "script-src": (SELF, "'unsafe-inline'", "'unsafe-eval'", "*"),
+            "style-src": (SELF, "'unsafe-inline'", "*"),
+            "img-src": (SELF, "data:", "*"),
+            "font-src": (SELF, "data:", "*"),
+            "connect-src": (SELF, "*"),
+            "frame-ancestors": (SELF,),
             "object-src": ("'none'",),
-            "base-uri": ("'self'",),
-            "form-action": ("'self'",),
-            "manifest-src": ("'self'",),
-            "worker-src": ("'self'",),
+            "base-uri": (SELF,),
+            "form-action": (SELF,),
+            "manifest-src": (SELF,),
+            "worker-src": (SELF,),
         }
     }
 

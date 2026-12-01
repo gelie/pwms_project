@@ -6,7 +6,7 @@ set -euo pipefail
 # Handles SIGTERM/SIGINT by forwarding the signal to the child process
 # before exiting, ensuring a graceful shutdown.
 
-APP_DIR="/opt/pwms/src/pwms"
+APP_DIR="/opt/pwms"
 PYTHON_BIN="/opt/pwms/.venv/bin/python"
 LOG_DIR="/var/log/pwms/process_tasks"
 
