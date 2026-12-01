@@ -396,7 +396,7 @@ def parse_bill_detail(page_html):
         if raw_date:
             try:
                 # A publication date only; no time is implied.
-                stages[name] = datetime.strptime(raw_date, "%d-%m-%Y").date()  # noqa: DTZ007
+                stages[name] = datetime.strptime(raw_date, "%d-%m-%Y").date()
             except ValueError:
                 pass
 

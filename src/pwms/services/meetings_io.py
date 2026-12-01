@@ -536,7 +536,7 @@ def _parse_datetime(raw):
         return _aware(datetime.combine(day, time.min))
     for fmt in DAY_FIRST_FORMATS:
         try:
-            return _aware(datetime.strptime(raw, fmt))  # noqa: DTZ007 - localised next
+            return _aware(datetime.strptime(raw, fmt))
         except ValueError:
             continue
     raise ValueError(f"unrecognised date/time '{raw}'")
