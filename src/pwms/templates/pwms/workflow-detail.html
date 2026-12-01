@@ -192,7 +192,7 @@
     </div>
   {% endif %}
 
-  <script type="module">
+  <script nonce="{{ CSP_NONCE }}" type="module">
     // Module scripts run in document order, so base.html's module has already
     // exposed SimpleLine on window by the time this executes.
     const flow = document.getElementById("workflow-status-flow");
