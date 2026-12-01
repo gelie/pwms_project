@@ -65,10 +65,10 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-          # The project is pinned to Python 3.14; let uv fetch and manage
+          # The project is pinned to Python 3.15; let uv fetch and manage
           # an interpreter that ships with headers (the runner's system
           # python3 may not).
-          python-version: "3.14"
+          python-version: "3.15"
 
       - name: Install dependencies
         run: uv sync --frozen
@@ -112,7 +112,7 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-          python-version: "3.14"
+          python-version: "3.15"
 
       - name: Install dependencies
         run: uv sync --frozen
@@ -133,9 +133,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # requires-python is ">=3.14"; 3.14 is the floor, and listing it alone
+        # requires-python is ">=3.15"; 3.15 is the floor, and listing it alone
         # keeps CI honest about the version the project is actually developed on.
-        python-version: ["3.14"]
+        python-version: ["3.15"]
     services:
       postgres:
         image: postgres:16

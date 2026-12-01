@@ -1,0 +1,18 @@
+# Logrotate configuration for PWMS logs
+# Install this file to /etc/logrotate.d/pwms (requires sudo)
+# Rotates Gunicorn logs and the background task worker log.
+
+/var/log/pwms/gunicorn/*.log /var/log/pwms/process_tasks/*.log {
+    daily
+    rotate 14
+    compress
+    missingok
+    notifempty
+    delaycompress
+    create 0640 root root
+    sharedscripts
+    postrotate
+        # Ask systemd to reopen log files (optional, safe if services exist)
+        systemctl kill -s HUP pwms-web.service pwms-worker.service || true
+    endscript
+}

@@ -30,24 +30,7 @@ migrate-check: ## Fail if a model change has no migration
 	$(UV) run python manage.py makemigrations --check --dry-run
 
 test: ## Run the full suite (needs PostgreSQL, see README quickstart)
-	$(MANAGE) \
-		pwms.tests \
-		pwms.tests_api \
-		pwms.tests_attachments \
-		pwms.tests_authentication \
-		pwms.tests_bill_folders \
-		pwms.tests_detail \
-		pwms.tests_detail_actions \
-		pwms.tests_executive \
-		pwms.tests_messages \
-		pwms.tests_notifications \
-		pwms.tests_referral_access \
-		pwms.tests_referrals \
-		pwms.tests_reports \
-		pwms.tests_reset_groups \
-		pwms.tests_reset_site_members \
-		pwms.tests_state_colors \
-		pwms.tests_transitions
+	$(MANAGE) pwms
 
 coverage: ## Run the suite under coverage and print a report
 	$(UV) run coverage run --source=pwms manage.py test \
@@ -67,11 +50,18 @@ coverage: ## Run the suite under coverage and print a report
 		pwms.tests_reset_groups \
 		pwms.tests_reset_site_members \
 		pwms.tests_state_colors \
+		pwms.tests_bill_webhooks \
+		pwms.tests_groups \
+		pwms.tests_management_commands \
+		pwms.tests_meetings \
+		pwms.tests_notification_audience \
+		pwms.tests_workflow_share \
 		pwms.tests_transitions
 	$(UV) run coverage report --show-missing
 
 check: lint migrate-check test ## Everything CI runs, in order
 
-clean: ## Remove caches and coverage data
+run-worker: ## Run the background task worker with auto‑restart
+	./run_worker.sh
 	rm -rf .ruff_cache .coverage htmlcov
 	find src -type d -name __pycache__ -prune -exec rm -rf {} +
