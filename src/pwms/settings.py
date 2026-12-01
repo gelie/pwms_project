@@ -11,9 +11,9 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 
 import ldap
+from csp.constants import NONCE, SELF
 from decouple import Csv, config
 from django_auth_ldap.config import LDAPSearch
-from csp.constants import NONCE, SELF
 
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 
