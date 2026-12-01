@@ -73,10 +73,15 @@ CONTENT_SECURITY_POLICY = {
         "manifest-src": ("'self'",),
         "object-src": ("'none'",),
         "script-src": ("'self'", "'nonce'"),
-        "style-src": ("'self'", "'nonce'", "https://use.typekit.net","https://p.typekit.net"),
+        "style-src": (
+            "'self'",
+            "'nonce'",
+            "https://use.typekit.net",
+            "https://p.typekit.net",
+        ),
         "worker-src": ("'self'",),
         "style-src-attr": ["'unsafe-inline'"],
-        "script-src-attr": ["'unsafe-inline'"], # only until the handlers are rewritten
+        "script-src-attr": ["'unsafe-inline'"],  # only until the handlers are rewritten
     }
 }
 
