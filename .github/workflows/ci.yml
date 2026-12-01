@@ -202,7 +202,13 @@ jobs:
             pwms.tests_reset_groups \
             pwms.tests_reset_site_members \
             pwms.tests_state_colors \
-            pwms.tests_transitions
+            pwms.tests_transitions \
+            pwms.tests_bill_webhooks \
+            pwms.tests_groups \
+            pwms.tests_management_commands \
+            pwms.tests_meetings \
+            pwms.tests_notification_audience \
+            pwms.tests_workflow_share
 
       - name: Coverage report
         run: uv run coverage report --show-missing

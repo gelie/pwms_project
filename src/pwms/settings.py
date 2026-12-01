@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 
 import ldap
-from decouple import config
+from decouple import Csv, config
 from django_auth_ldap.config import LDAPSearch
 
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
@@ -33,13 +33,7 @@ SECRET_KEY = config("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config("DEBUG", default=False, cast=bool)
 
-ALLOWED_HOSTS = [
-    "workflows-dev.parliament.gov.za",
-    "pwmsdev",
-    "172.16.0.114",
-    "127.0.0.1",
-    "localhost",
-]
+ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="127.0.0.1,localhost", cast=Csv())
 
 SERVER = config("SERVER", default="LOCAL")
 
@@ -51,6 +45,54 @@ elif SERVER == "PROD":
     CSRF_TRUSTED_ORIGINS = ["https://workflows.parliament.gov.za"]
 else:
     CSRF_TRUSTED_ORIGINS = []
+
+# Security headers
+SECURE_SSL_REDIRECT = config("SECURE_SSL_REDIRECT", default=False, cast=bool)
+SECURE_HSTS_SECONDS = config("SECURE_HSTS_SECONDS", default=31536000, cast=int)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = config(
+    "SECURE_HSTS_INCLUDE_SUBDOMAINS", default=True, cast=bool
+)
+SECURE_HSTS_PRELOAD = config("SECURE_HSTS_PRELOAD", default=True, cast=bool)
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_BROWSER_XSS_FILTER = True
+X_FRAME_OPTIONS = "DENY"
+# Content Security Policy (django-csp) - new format
+CONTENT_SECURITY_POLICY = {
+    "DIRECTIVES": {
+        "base-uri": ("'self'",),
+        "connect-src": ("'self'",),
+        "default-src": ("'self'",),
+        "font-src": ("'self'", "data:", "use.typekit.net", "p.typekit.net"),
+        "form-action": ("'self'",),
+        "frame-ancestors": ("'none'",),
+        "img-src": ("'self'", "data:"),
+        "manifest-src": ("'self'",),
+        "object-src": ("'none'",),
+        "script-src": ("'self'", "'unsafe-inline'", "'nonce'"),
+        "style-src": ("'self'", "'unsafe-inline'", "'nonce'"),
+        "worker-src": ("'self'",),
+    }
+}
+
+# After defining the default CONTENT_SECURITY_POLICY (the strict one)
+if SERVER == "DEV" or DEBUG:
+    # Relax the policy for local development
+    CONTENT_SECURITY_POLICY = {
+        "DIRECTIVES": {
+            "default-src": ("'self'", "'unsafe-inline'", "'unsafe-eval'", "*"),
+            "script-src": ("'self'", "'unsafe-inline'", "'unsafe-eval'", "*"),
+            "style-src": ("'self'", "'unsafe-inline'", "*"),
+            "img-src": ("'self'", "data:", "*"),
+            "font-src": ("'self'", "data:", "*"),
+            "connect-src": ("'self'", "*"),
+            "frame-ancestors": ("'self'",),
+            "object-src": ("'none'",),
+            "base-uri": ("'self'",),
+            "form-action": ("'self'",),
+            "manifest-src": ("'self'",),
+            "worker-src": ("'self'",),
+        }
+    }
 
 
 # Application definition
@@ -65,17 +107,18 @@ INSTALLED_APPS = [
     "auditlog",
     "background_task",
     "chartjs",
+    "django_htmx",
     "django_flatpickr",
     "lucide",
     "mptt",
-    "django_htmx",
+    "csp",
     # "django_extensions",
     "pwms",  # ← custom app config for auditlog wiring
     "pwms.api",  # partner-facing Django-Ninja API
 ]
 
 MIDDLEWARE = [
-    "django.middleware.security.SecurityMiddleware",
+    "csp.middleware.CSPMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -92,6 +135,14 @@ MIDDLEWARE = [
     # response, so its position is not security-sensitive.
     "pwms.api.middleware.ExternalApiUsageLogMiddleware",
 ]
+
+# if SERVER == "DEV" or DEBUG:
+# Remove the CSP middleware for local development
+# MIDDLEWARE = [
+#     m for m in MIDDLEWARE if m != "csp.middleware.CSPMiddleware"
+# ]
+# Or simply skip installing the app
+# INSTALLED_APPS = [app for app in INSTALLED_APPS if app != "csp"]
 
 # External (partner) API
 #
