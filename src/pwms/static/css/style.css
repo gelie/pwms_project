@@ -2907,3 +2907,6 @@ body.diagram-lightbox-open {
     /*color: #fefefe;*/
     background-color: var(--theme-lightest-green);
 }
+
+.htmx-indicator { opacity: 0; transition: opacity 200ms ease-in; }
+.htmx-request .htmx-indicator, .htmx-request.htmx-indicator { opacity: 1; }

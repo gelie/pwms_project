@@ -8,6 +8,7 @@
     <meta name="description"
           content="PWMS - Parliament Workflow Management System">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="htmx-config" content='{"includeIndicatorStyles": false}'>
     <link rel="apple-touch-icon"
           sizes="180x180"
           href="{% static "images/favicon/apple-touch-icon.png" %}">
@@ -46,7 +47,7 @@
     <script src="{% static "js/global-search.js" %}" defer></script>
     <script src="{% static "js/password-toggle.js" %}" defer></script>
     <script src="{% static "js/messages.js" %}" defer></script>
-    <script type="module">
+    <script nonce="{{ CSP_NONCE }}" type="module">
       import { SimpleLine } from "{% static 'js/simpleline.js' %}";
       window.SimpleLine = SimpleLine;
 
@@ -75,7 +76,7 @@
         <a style="color: bisque" href="https://www.parliament.gov.za/">Parliament of South Africa &copy; <span id="current-year"></span></a>
       </p>
     </div>
-    <script>
+    <script nonce="{{ CSP_NONCE }}">
       function getCurrentYear() {
         return new Date().getFullYear();
       }

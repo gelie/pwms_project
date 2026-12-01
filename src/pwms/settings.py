@@ -69,12 +69,14 @@ CONTENT_SECURITY_POLICY = {
         "font-src": ("'self'", "data:", "https://use.typekit.net"),
         "form-action": ("'self'",),
         "frame-ancestors": ("'none'",),
-        "img-src": ("'self'", "data:"),
+        "img-src": ("'self'", "data:", "https://p.typekit.net"),
         "manifest-src": ("'self'",),
         "object-src": ("'none'",),
         "script-src": ("'self'", "'nonce'"),
-        "style-src": ("'self'", "'nonce'", "https://use.typekit.net"),
+        "style-src": ("'self'", "'nonce'", "https://use.typekit.net","https://p.typekit.net"),
         "worker-src": ("'self'",),
+        "style-src-attr": ["'unsafe-inline'"],
+        "script-src-attr": ["'unsafe-inline'"], # only until the handlers are rewritten
     }
 }
 
@@ -213,6 +215,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "csp.context_processors.nonce",
                 # Powers the dynamic "Create a workflow" nav menu (creatable types).
                 "pwms.navigation.navigation",
                 # Unread count + recent alerts for the bell in the site chrome.
