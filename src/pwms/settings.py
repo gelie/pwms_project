@@ -55,7 +55,11 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = config(
 SECURE_HSTS_PRELOAD = config("SECURE_HSTS_PRELOAD", default=True, cast=bool)
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_BROWSER_XSS_FILTER = True
+SESSION_COOKIE_SECURE = config("SESSION_COOKIE_SECURE", default=True, cast=bool)
+CSRF_COOKIE_SECURE = config("CSRF_COOKIE_SECURE", default=True, cast=bool)
+SESSION_COOKIE_HTTPONLY = config("SESSION_COOKIE_HTTPONLY", default=True, cast=bool)
 X_FRAME_OPTIONS = "DENY"
+SESSION_COOKIE_SAMESITE = config("SESSION_COOKIE_SAMESITE", default="Lax")
 # Content Security Policy (django-csp) - new format
 CONTENT_SECURITY_POLICY = {
     "DIRECTIVES": {
@@ -68,8 +72,8 @@ CONTENT_SECURITY_POLICY = {
         "img-src": ("'self'", "data:"),
         "manifest-src": ("'self'",),
         "object-src": ("'none'",),
-        "script-src": ("'self'", "'unsafe-inline'", "'nonce'"),
-        "style-src": ("'self'", "'unsafe-inline'", "'nonce'"),
+        "script-src": ("'self'", "'nonce'"),
+        "style-src": ("'self'", "'nonce'"),
         "worker-src": ("'self'",),
     }
 }
@@ -118,6 +122,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
     "csp.middleware.CSPMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
