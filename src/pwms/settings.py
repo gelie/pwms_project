@@ -66,14 +66,14 @@ CONTENT_SECURITY_POLICY = {
         "base-uri": ("'self'",),
         "connect-src": ("'self'",),
         "default-src": ("'self'",),
-        "font-src": ("'self'", "data:", "use.typekit.net", "p.typekit.net"),
+        "font-src": ("'self'", "data:", "https://use.typekit.net"),
         "form-action": ("'self'",),
         "frame-ancestors": ("'none'",),
         "img-src": ("'self'", "data:"),
         "manifest-src": ("'self'",),
         "object-src": ("'none'",),
         "script-src": ("'self'", "'nonce'"),
-        "style-src": ("'self'", "'nonce'"),
+        "style-src": ("'self'", "'nonce'", "https://use.typekit.net"),
         "worker-src": ("'self'",),
     }
 }
