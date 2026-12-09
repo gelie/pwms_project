@@ -426,6 +426,21 @@ class ScopedResourceTests(ApiTestCase):
         blocked = self.client.get("/api/v1/bills/", **self.auth(token))
         self.assertEqual(blocked.status_code, 403)
 
+    def test_users_all_returns_every_user_unpaginated(self):
+        token, _ = self.access_token([Scope.USERS_READ])
+
+        response = self.client.get("/api/v1/users/all/", **self.auth(token))
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertIsInstance(payload, list)
+        self.assertEqual({record["username"] for record in payload}, {"alice", "brian"})
+
+        filtered = self.client.get(
+            "/api/v1/users/all/?search=alice", **self.auth(token)
+        )
+        self.assertEqual(filtered.status_code, 200)
+        self.assertEqual([record["username"] for record in filtered.json()], ["alice"])
+
     def test_groups_scope_reads_groups_with_nested_memberships(self):
         token, _ = self.access_token([Scope.GROUPS_READ])
 
