@@ -22,7 +22,7 @@ body {
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
-    background-image: url(../images/BGs3_top_header.png);
+    background-image: url(../images/BGs3_top_header.webp);
     background-blend-mode: screen;
     padding: 8px 0;
 }
@@ -309,7 +309,7 @@ body {
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
-    background-image: url(../images/bg-2_small.png);
+    background-image: url(../images/bg-2_small.webp);
     width: 10rem;
     height: 120px;
 }
@@ -639,7 +639,7 @@ body {
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
-    background-image: url(../images/bg-2_footer.png);
+    background-image: url(../images/bg-2_footer.webp);
     background-blend-mode: multiply;
     color: #fefefe;
     font-size: 14px;

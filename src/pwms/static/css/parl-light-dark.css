@@ -64,8 +64,8 @@
   --bs-font-serif: 'ff-dax-pro', sans-serif;
 
   /* Image Paths */
-  --img-top-header: url('../images/BGs3_top_header.png');
-  --img-footer: url('../images/bg-2_footer.png');
+  --img-top-header: url('../images/BGs3_top_header.webp');
+  --img-footer: url('../images/bg-2_footer.webp');
 
 }
 
