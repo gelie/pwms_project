@@ -123,6 +123,7 @@ INSTALLED_APPS = [
     "django_flatpickr",
     "lucide",
     "mptt",
+    "ninja",
     "csp",
     # "django_extensions",
     "pwms",  # ← custom app config for auditlog wiring
