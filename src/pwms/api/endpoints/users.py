@@ -24,6 +24,28 @@ def _user_ordering(value: str) -> str:
     return value
 
 
+def _filtered_users(
+    *,
+    search: str,
+    search_fields: str | None,
+    is_active: bool | None,
+    is_mp: bool | None,
+    is_staff_member: bool | None,
+    department: str | None,
+    ordering: str,
+):
+    queryset = apply_search(_user_queryset(), search, USER_SEARCH_FIELDS, search_fields)
+    if is_active is not None:
+        queryset = queryset.filter(is_active=is_active)
+    if is_mp is not None:
+        queryset = queryset.filter(is_mp=is_mp)
+    if is_staff_member is not None:
+        queryset = queryset.filter(is_staff_member=is_staff_member)
+    if department:
+        queryset = queryset.filter(group_filter_q("department", department))
+    return queryset.order_by(_user_ordering(ordering))
+
+
 @users_router.get(
     "/",
     response={200: UserPage, 400: ErrorOut, 403: ErrorOut},
@@ -43,18 +65,50 @@ def list_users(
 ):
     require_scope(request, Scope.USERS_READ)
 
-    queryset = apply_search(_user_queryset(), search, USER_SEARCH_FIELDS, search_fields)
-    if is_active is not None:
-        queryset = queryset.filter(is_active=is_active)
-    if is_mp is not None:
-        queryset = queryset.filter(is_mp=is_mp)
-    if is_staff_member is not None:
-        queryset = queryset.filter(is_staff_member=is_staff_member)
-    if department:
-        queryset = queryset.filter(group_filter_q("department", department))
+    queryset = _filtered_users(
+        search=search,
+        search_fields=search_fields,
+        is_active=is_active,
+        is_mp=is_mp,
+        is_staff_member=is_staff_member,
+        department=department,
+        ordering=ordering,
+    )
+    return _paginate(request, queryset, limit, offset)
 
-    return _paginate(
-        request, queryset.order_by(_user_ordering(ordering)), limit, offset
+
+@users_router.get(
+    "/all/",
+    response={200: list[UserOut], 400: ErrorOut, 403: ErrorOut},
+    summary="List all users (unpaginated)",
+)
+def list_all_users(
+    request,
+    search: str = "",
+    search_fields: str | None = None,
+    is_active: bool | None = None,
+    is_mp: bool | None = None,
+    is_staff_member: bool | None = None,
+    department: str | None = None,
+    ordering: str = "last_name",
+):
+    """Return every matching user in a single response.
+
+    For integrations that need the complete register in one call. The same
+    filters and ordering as ``GET /users/`` apply, but there is no pagination.
+    """
+    require_scope(request, Scope.USERS_READ)
+
+    return list(
+        _filtered_users(
+            search=search,
+            search_fields=search_fields,
+            is_active=is_active,
+            is_mp=is_mp,
+            is_staff_member=is_staff_member,
+            department=department,
+            ordering=ordering,
+        )
     )
 
 
