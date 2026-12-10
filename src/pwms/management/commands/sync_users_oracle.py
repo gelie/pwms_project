@@ -583,8 +583,13 @@ class Command(OracleSyncBase):
 
                 self.stats["updated_users"] += 1
                 if changes:
+                    # Log only the record identifier and the number of changed
+                    # fields: the field values include names and position titles.
                     self.logger.info(
-                        f"🔄 {'[DRY RUN] ' if dry_run else ''}Updated user {username}: {'; '.join(changes[:3])}"
+                        "🔄 %sUpdated user id=%s (%d fields changed)",
+                        "[DRY RUN] " if dry_run else "",
+                        user.pk,
+                        len(changes),
                     )
             else:
                 if not dry_run and self.fix_bad_password_hash(user):

@@ -22,6 +22,11 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# The CI jobs only need to read the repository. Declaring this explicitly keeps
+# the default GITHUB_TOKEN least-privileged.
+permissions:
+  contents: read
+
 env:
   # Every value the test suite needs. `pwms.settings` reads all of these with
   # python-decouple; the LDAP and SharePoint settings are optional (they default

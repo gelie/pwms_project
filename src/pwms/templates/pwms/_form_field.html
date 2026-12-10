@@ -11,6 +11,7 @@ Reusable Bootstrap field renderer. Pass the bound field and the grid wrapper:
     {% if field.field.required %}<span class="text-danger" aria-hidden="true">*</span>{% endif %}
   </label>
   {{ field }}
+  {% if rich_text_seed %}<div id="rich-text-seed-{{ field.id_for_label }}" hidden>{{ rich_text_seed }}</div>{% endif %}
   {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
   {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
 </div>

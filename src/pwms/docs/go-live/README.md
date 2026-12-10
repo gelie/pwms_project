@@ -1,7 +1,7 @@
 # PWMS Go-Live Evidence and Management Pack
 
 **Document pack:** PWMS Go-Live Evidence and Management Pack
-**Version:** 1.6
+**Version:** 1.8
 **Status:** Live — post-deployment evidence pack
 **Date:** 10 December 2026
 **Owner:** PWMS Technical Lead
@@ -54,6 +54,9 @@ Run **#198** on `0ba52ad` then confirmed the Node 24 action update with no
 annotations. Dependency scanning (`uv audit --locked`) now reports **0
 vulnerabilities in 90 packages** after the stale `requirements.txt` export was
 regenerated; evidence: [dependency audit](./evidence/dependency-audit-2026-12-10.txt).
+A local CodeQL 2.27.6 rerun after the security fixes reports **0** Python, **0**
+Actions and **0** tracked-JavaScript findings under both the default and
+extended query suites.
 
 ---
 
@@ -102,6 +105,7 @@ main artefacts are:
 | Full test-suite evidence | [evidence/test-suite-2026-12-10.txt](./evidence/test-suite-2026-12-10.txt) | 1,227 tests passed on Python 3.15.2; R-07 closed |
 | CI run evidence | [evidence/ci-run-197-48537528013.txt](./evidence/ci-run-197-48537528013.txt) | GitHub Actions run #197 success on `00d39d2` |
 | Dependency audit | [evidence/dependency-audit-2026-12-10.txt](./evidence/dependency-audit-2026-12-10.txt) | 59 Dependabot alerts traced to stale export; post-fix scans clean |
+| CodeQL remediation | [evidence/code-scanning-2026-12-10.txt](./evidence/code-scanning-2026-12-10.txt) | Stack-trace, DOM-XSS, logging and workflow-permission findings fixed |
 
 ---
 
@@ -193,6 +197,8 @@ remain the responsibility of the named owners.
 | 1.4 | 10 Dec 2026 | PWMS Technical Lead | Recorded successful GitHub Actions run #197 and advanced the evidence baseline to `00d39d2` |
 | 1.5 | 10 Dec 2026 | PWMS Technical Lead | Confirmed Node 24 action update with CI run #198 (no annotations); I-09 closed |
 | 1.6 | 10 Dec 2026 | PWMS Technical Lead | Recorded dependency audit: 59 Dependabot alerts traced to a stale export; regenerated requirements.txt and added audit/freshness gates |
+| 1.7 | 10 Dec 2026 | PWMS Technical Lead | Recorded CodeQL remediation: stack-trace, DOM-XSS, logging and workflow-permission findings fixed |
+| 1.8 | 10 Dec 2026 | PWMS Technical Lead | Added log-injection fix and extended-suite confirmation |
 
 ### 7.2 Approval status
 

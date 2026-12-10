@@ -166,8 +166,7 @@ def _ensure(bill_number: str) -> tuple[str, dict | None]:
     if not drive_id or not parent_item_id:
         logger.warning(
             "BILL_DRIVE/BILL_FOLDER are not configured; skipped creating the "
-            "SharePoint folder for bill %s.",
-            bill_number,
+            "SharePoint folder."
         )
         return UNCONFIGURED, None
 

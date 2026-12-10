@@ -111,7 +111,16 @@
         editor.contentEditable = "true";
         editor.setAttribute("role", "textbox");
         editor.setAttribute("aria-multiline", "true");
-        editor.innerHTML = textarea.value;
+        // The server renders the sanitised agenda into a hidden seed element.
+        // Copy those nodes rather than parsing the textarea value as HTML.
+        var seed = document.getElementById("rich-text-seed-" + textarea.id);
+        if (seed) {
+            while (seed.firstChild) {
+                editor.appendChild(seed.firstChild);
+            }
+        } else {
+            editor.textContent = textarea.value;
+        }
 
         BUTTONS.forEach(function (spec) {
             toolbar.appendChild(makeButton(spec));

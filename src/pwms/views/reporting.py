@@ -146,12 +146,13 @@ def reports_share(request):
                 report=report,
                 attachment_format=data["attach_format"],
             )
-        except Exception as error:
+        except Exception:
             logger.exception("Report share %s could not be emailed", share.pk)
             return JsonResponse(
                 {
                     "success": False,
-                    "error": f"The link was created, but the email failed: {error}",
+                    "error": "The link was created, but the email could not be sent. "
+                    "Please try again or contact support.",
                     "link": link,
                     "sent": 0,
                     "schedule": share.schedule,

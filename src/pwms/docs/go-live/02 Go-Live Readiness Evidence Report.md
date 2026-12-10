@@ -2,7 +2,7 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 02 — Go-Live Readiness Evidence Report (body of proof)
-**Version:** 1.5
+**Version:** 1.6
 **Date:** 10 December 2026
 **Status:** Pre-cutover evidence retained; live verification and CI run added
 **Owner:** PWMS Technical Lead
@@ -99,6 +99,7 @@ environment. The results below are the observed output, not a target.
 | E-08 | Live production probes (Document 10, 10 Dec 2026 09:33 UTC) | HTTPS login `200`; HTTP→HTTPS `301`; root `302` to sign-in; TLS valid; CSP/DENY/nosniff present; HSTS absent (O-01); API docs `200` |
 | E-09 | GitHub Actions CI run #197 on `00d39d2` | `success` — Lint (ruff), Migrations up to date, and Tests (Python 3.15) all passed |
 | E-10 | Dependency audit after regenerating `requirements.txt` | `uv audit --locked`: **0 vulnerabilities** in 90 packages; OSV scan: **0**; `pip-audit`: **no known vulnerabilities** |
+| E-11 | Local CodeQL 2.27.6 rerun after code fixes (default + extended suites) | Python: **0**; GitHub Actions: **0**; tracked JavaScript: **0** |
 
 The exact test label set for E-06 is:
 
@@ -710,6 +711,7 @@ Training delivery and attendance are tracked in
 | EV-22 | Full test-suite evidence | `src/pwms/docs/go-live/evidence/test-suite-2026-12-10.txt` (SHA-256 `2ed32344…ff659`) | Technical Lead | 1,227 tests passed on Python 3.15.2 |
 | EV-23 | GitHub Actions CI run | `src/pwms/docs/go-live/evidence/ci-run-197-48537528013.txt` (SHA-256 `f76d2213…0c74`) | Technical Lead | Run #197 success on `00d39d2` |
 | EV-24 | Dependency audit and Dependabot remediation | `src/pwms/docs/go-live/evidence/dependency-audit-2026-12-10.txt` (SHA-256 `652ef60f…01f8`) | Technical Lead | 59 Dependabot alerts traced to stale export; post-fix scans clean |
+| EV-25 | CodeQL code-scanning remediation | `src/pwms/docs/go-live/evidence/code-scanning-2026-12-10.txt` (SHA-256 `c6982119…da27`) | Technical Lead | Stack-trace, DOM-XSS, logging, log-injection and workflow-permission findings fixed; default and extended scans clean |
 
 ---
 
@@ -764,3 +766,4 @@ representation of the release at the stated baseline.
 6. Full test-suite evidence summary (Python 3.15.2, 1,227 tests).
 7. GitHub Actions CI run #197 record (`00d39d2`, success).
 8. Dependency audit and Dependabot remediation record (0 vulnerabilities after fix).
+9. CodeQL code-scanning remediation record (Python/Actions/tracked JS clean).

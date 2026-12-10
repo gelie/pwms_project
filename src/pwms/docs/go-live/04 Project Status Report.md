@@ -2,7 +2,7 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 04 — Project Status Report
-**Version:** 1.5
+**Version:** 1.6
 **Reporting period:** to 10 December 2026
 **Status:** Live — hypercare
 **Prepared by:** PWMS Technical Lead
@@ -18,7 +18,7 @@
 | **Scope** | 🟢 Green | Agreed IRPD release scope delivered: four legislative instruments, Meetings/Events, RBAC, audit, referrals, documents, alerts, reporting, API |
 | **Schedule** | 🟢 Green | Live in production on 10 December 2026; hypercare commenced |
 | **Quality** | 🟢 Green | 1,227 tests passed locally (full suite, Python 3.15.2); GitHub Actions run #197 green; lint, format, system check and migration drift clean |
-| **Security** | 🟡 Amber | Strong controls in place; HSTS pending proxy deploy, API docs exposure to confirm, dependency audit clean but secret scanning and LDAP certificate validation outstanding |
+| **Security** | 🟡 Amber | Strong controls in place; HSTS pending proxy deploy, API docs exposure to confirm, dependency and CodeQL scans clean but secret scanning and LDAP certificate validation outstanding |
 | **Operations** | 🟡 Amber | Service live and reachable; backup/restore record, monitoring confirmation and a logrotate fix outstanding |
 | **Benefits** | 🟡 Amber | Benefits framework defined; baseline data still to be collected |
 | **Overall** | 🟢 **Green** | **Live** — external verification complete; documentary sign-offs and hypercare actions in progress |

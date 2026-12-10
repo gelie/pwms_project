@@ -363,10 +363,13 @@ def workflow_share(request, public_id):
             message=data["message"],
             attachment_format=attach_format,
         )
-    except Exception as error:
+    except Exception:
         logger.exception("Workflow %s could not be shared by email", instance.pk)
         return JsonResponse(
-            {"success": False, "error": f"The email could not be sent: {error}"},
+            {
+                "success": False,
+                "error": "The email could not be sent. Please try again or contact support.",
+            },
             status=502,
         )
 

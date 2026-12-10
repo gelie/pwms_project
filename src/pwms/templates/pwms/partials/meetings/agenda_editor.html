@@ -8,6 +8,7 @@
 
   Context: meeting, form, perms, attachment_content_type, attachment_object_id.
 {% endcomment %}
+{% load pwms_extras %}
 <div id="meeting-agenda">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
     <h2 class="workflow-card-title mb-0">{% lucide "clipboard-list" size=16 %} Edit agenda</h2>
@@ -23,6 +24,7 @@
       </div>
     {% endif %}
     <label class="form-label" for="{{ form.agenda_summary.id_for_label }}">Agenda</label>
+    <div id="rich-text-seed-{{ form.agenda_summary.id_for_label }}" hidden>{{ form.agenda_summary.value|rich_text }}</div>
     {{ form.agenda_summary }}
     {% for error in form.agenda_summary.errors %}
       <div class="invalid-feedback d-block">{{ error }}</div>

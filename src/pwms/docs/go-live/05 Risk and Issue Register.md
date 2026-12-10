@@ -2,7 +2,7 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 05 — Risk and Issue Register
-**Version:** 1.7
+**Version:** 1.8
 **Date:** 10 December 2026
 **Status:** Live — hypercare
 **Owner:** PWMS Technical Lead
@@ -58,7 +58,7 @@ Scores below show **current residual** exposure after the stated mitigation.
 | R-06 | Single application host: a host failure takes the service down | Availability | 2 | 5 | 10 | **High** | Maintenance windows; tested restore; consider a standby host or load balancer post-go-live | ICT | Open |
 | R-07 | Local Python 3.15.0b1 + `oracledb` segfault prevents collecting two test labels | Quality | 2 | 2 | 4 | Low | Rely on the CI full-suite run; pin the release interpreter; consider lazy Oracle import | Technical Lead | **Closed** — Python 3.15.2 runs the full suite; CI run #197 green |
 | R-08 | Logrotate references `pwms-web.service` / `pwms-worker.service` while units are `pwms.service` / `pwms-tasks.service` | Operations | 3 | 2 | 6 | Medium | Align the names or the postrotate command; test `logrotate -d` | Operations | Open |
-| R-09 | No dependency vulnerability or secret scanning in CI | Security | 3 | 4 | 12 | **High** | Dependency scanning added: `uv audit --locked` plus a requirements-freshness gate in CI (clean on 10 Dec 2026). A secret scanner is still outstanding | Security | **Partially mitigated** — secret scanning remains |
+| R-09 | No dependency vulnerability or secret scanning in CI | Security | 3 | 4 | 12 | **High** | Dependency scanning added: `uv audit --locked` plus a requirements-freshness gate in CI (clean on 10 Dec 2026). CodeQL code scanning is also clean after remediation. A secret scanner is still outstanding | Security | **Partially mitigated** — secret scanning remains |
 | R-10 | LDAP connection does not validate the server certificate (`OPT_X_TLS_ALLOW`) | Security | 2 | 4 | 8 | Medium | Restrict to the controlled internal network; prefer LDAPS/STARTTLS with validation; record acceptance | Security | Open |
 | R-11 | Queue failures are visible only in rows and logs; no dead-letter dashboard | Operations | 3 | 3 | 9 | Medium | Monitor failed `Notification` and `BackgroundTask`; add a dashboard post-go-live | Operations | Open |
 | R-12 | SharePoint site membership is curated manually and can drift from PWMS groups | Access control | 3 | 3 | 9 | Medium | Periodic access review; document the mapping; consider Graph `Sites.Manage.All` later | Business / ICT | Open |
@@ -91,6 +91,7 @@ Scores below show **current residual** exposure after the stated mitigation.
 | I-08 | `Server: nginx/1.20.1` discloses the proxy version | 10 Dec 2026 | Low | Minor reconnaissance aid | `server_tokens off;` prepared; deploy and verify | ICT Operations | Mitigation implemented — pending deployment |
 | I-09 | CI warns that `actions/checkout@v4`, `actions/upload-artifact@v4` and `astral-sh/setup-uv@v5` target deprecated Node.js 20 | 10 Dec 2026 | Low | Actions forced onto Node.js 24; may break on a future runner change | Updated to `checkout@v7.0.1`, `upload-artifact@v7.0.2`, `setup-uv@v10.4.2` (all `node24`) | Technical Lead | **Closed** — CI run #198 on `0ba52ad` green; no annotations |
 | I-10 | Dependabot raised 59 alerts (8 critical, 33 high, 18 moderate) because `requirements.txt` had drifted from `uv.lock` | 10 Dec 2026 | High | Stale pins included Pillow 12.3.0, certifi 2026.7.22 and Brotli 1.2.0; several Pillow advisories allow memory corruption or RCE | Regenerated `requirements.txt` from `uv.lock`; added CI dependency-audit and requirements-freshness gates; both scanners now clean | Technical Lead | **Closed** — `uv audit` and OSV report 0 vulnerabilities |
+| I-11 | CodeQL flagged two stack-trace exposures, a DOM-XSS sink, clear-text logging of user fields, a log-injection warning, and missing workflow permissions | 10 Dec 2026 | High | Exception details and personal data could reach clients/logs; rich-text editor parsed stored HTML | Generic error responses, log only user id/count, remove the user bill number from the warning, seed the editor from server-sanitised DOM, and declare `permissions: contents: read` | Technical Lead | **Closed** — default and extended CodeQL reruns: Python 0, Actions 0, tracked JavaScript 0 |
 
 ---
 
@@ -161,3 +162,4 @@ tolerated for the go-live.
 | 1.5 | 10 Dec 2026 | Updated CI actions to Node 24 releases (checkout v7.0.1, upload-artifact v7.0.2, setup-uv v10.4.2) | Technical Lead |
 | 1.6 | 10 Dec 2026 | Closed I-09: CI run #198 green on `0ba52ad` with no annotations | Technical Lead |
 | 1.7 | 10 Dec 2026 | Closed I-10: regenerated requirements.txt from uv.lock; added dependency audit and freshness gates; R-09 partially mitigated | Technical Lead |
+| 1.8 | 10 Dec 2026 | Closed I-11: fixed CodeQL stack-trace, DOM-XSS, logging and workflow-permission findings | Technical Lead |
