@@ -61,17 +61,57 @@ proxy_set_header X-Forwarded-Proto $pwms_forwarded_proto;
 
 ## Verify
 
+Run the bundled checker. It asserts each control, isolates the edge, nginx and
+application tiers, and returns a non-zero exit status if any executed check
+fails. Passing `--report` writes the output to a file for the evidence pack:
+
 ```bash
-# HSTS present
-curl -sSI https://workflows.parliament.gov.za/pwms/login/ | grep -i strict-transport
+# On the host. Root enables the loaded-config and local-nginx checks.
+sudo ./deploy/nginx/verify-nginx.sh --report /tmp/nginx-verify-$(date +%F).txt
+```
+
+A successful run ends with:
+
+```text
+Summary: 9 passed, 0 failed, 4 skipped
+RESULT: PASS
+```
+
+A `SKIP` is not a failure: it means that tier was not reachable from where the
+script ran (for example, running off-host, or the optional `/_echo_proto`
+location not installed). Every `PASS`/`FAIL` line names the tier it refers to.
+The script can be pointed at another host or port with the environment
+overrides documented in `./deploy/nginx/verify-nginx.sh --help`.
+
+To prove the edge sends `X-Forwarded-Proto: https` to nginx, add a temporary
+location to the server block, reload, run the script, then remove it:
+
+```nginx
+location = /_echo_proto { return 200 "$http_x_forwarded_proto\n"; }
+```
+
+The script expects the echo endpoint to return `https`; otherwise it reports the
+observed value or skips when the endpoint is absent.
+
+### Manual spot checks
+
+```bash
+# HSTS present (expect exactly one, max-age=31536000, no includeSubDomains)
+curl -sS -o /dev/null -D - https://workflows.parliament.gov.za/pwms/login/ \
+  | grep -iE '^(HTTP/|strict-transport-security|server:)'
 
 # Version token removed (expect "Server: nginx", not "nginx/1.20.1")
 curl -sSI https://workflows.parliament.gov.za/pwms/login/ | grep -i '^server:'
 
-# Django's own HSTS path, bypassing the edge
-curl -sSI -H 'Host: workflows.parliament.gov.za' \
-  -H 'X-Forwarded-Proto: https' \
-  http://127.0.0.1:8000/pwms/login/ | grep -i strict-transport
+# Local nginx, edge bypassed
+curl -sS -o /dev/null -D - \
+  -H 'Host: workflows.parliament.gov.za' -H 'X-Forwarded-Proto: https' \
+  http://127.0.0.1/pwms/login/ | grep -iE '^(HTTP/|strict-transport-security|server:)'
+
+# Django's own HSTS path, bypassing nginx
+curl -sS -o /dev/null -D - \
+  -H 'Host: workflows.parliament.gov.za' -H 'X-Forwarded-Proto: https' \
+  http://127.0.0.1:8000/pwms/login/ | grep -i strict-transport-security
 ```
 
 Record the result in the deployment checklist (§8.1.3) and re-issue the live

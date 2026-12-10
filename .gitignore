@@ -19,3 +19,7 @@ src/sharepoint_integration/*
 local_pwms.sql
 
 src/pwms/diagrams/
+backup/pwms_workflowreferral_202611162147.csv
+my-systemd.pp
+my-systemd.te
+pwms_workflowreferral_202611162147.csv
