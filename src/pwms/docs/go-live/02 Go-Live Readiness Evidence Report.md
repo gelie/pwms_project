@@ -2,12 +2,12 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 02 — Go-Live Readiness Evidence Report (body of proof)
-**Version:** 1.3
+**Version:** 1.4
 **Date:** 10 December 2026
-**Status:** Pre-cutover evidence retained; live verification added (Document 10)
+**Status:** Pre-cutover evidence retained; live verification and CI run added
 **Owner:** PWMS Technical Lead
 **Classification:** Internal — Official
-**Baseline:** commit `c6ea6201c65125fc86470c489da74877b30d92db` (`main`), application version `0.1.0`
+**Baseline:** commit `00d39d2990a83b9c7a9d0d481d77ce8617e3df6f` (`main`), application version `0.1.0`
 
 ---
 
@@ -72,8 +72,9 @@ The report distinguishes four evidence states throughout:
 | --- | --- |
 | Repository | `/opt/pwms` |
 | Branch | `main` |
-| Commit | `c6ea6201c65125fc86470c489da74877b30d92db` |
-| Commit date | 9 December 2026 |
+| Commit | `00d39d2990a83b9c7a9d0d481d77ce8617e3df6f` |
+| Commit date | 10 December 2026 |
+| CI run | #197 (`48537528013`) — **success** |
 | Application version | `0.1.0` (`pyproject.toml`) |
 | Django | 6.1.3 |
 | Python (evidence host) | 3.15.2 |
@@ -96,6 +97,7 @@ environment. The results below are the observed output, not a target.
 | E-06 | `.venv/bin/python manage.py test <24 labels>` | `Ran 1227 tests in 550.581s` — `OK` (summary: [evidence/test-suite-2026-12-10.txt](./evidence/test-suite-2026-12-10.txt)) |
 | E-07 | `manage.py check --deploy` with the current local `.env` | Two warnings: `security.W008` (`SECURE_SSL_REDIRECT` not True) and `security.W018` (`DEBUG` True) — expected for a local checkout; cleared by E-02 |
 | E-08 | Live production probes (Document 10, 10 Dec 2026 09:33 UTC) | HTTPS login `200`; HTTP→HTTPS `301`; root `302` to sign-in; TLS valid; CSP/DENY/nosniff present; HSTS absent (O-01); API docs `200` |
+| E-09 | GitHub Actions CI run #197 on `00d39d2` | `success` — Lint (ruff), Migrations up to date, and Tests (Python 3.15) all passed |
 
 The exact test label set for E-06 is:
 
@@ -394,6 +396,7 @@ The command inventory is reproduced in §8.4.
 | Lint | `ruff check src/pwms` | Pass | CI hard gate |
 | Format | `ruff format --check src/pwms` | Pass | CI hard gate |
 | Tests | 24 labels | 1,227 passed | Full local suite and CI |
+| CI run | GitHub Actions #197 on `00d39d2` | Success | Lint, migrations and tests |
 | Migration apply | `migrate --no-input` | Configured in CI | CI hard gate |
 
 The CI workflow is [`.github/workflows/ci.yml`](../../../../.github/workflows/ci.yml).
@@ -699,6 +702,7 @@ Training delivery and attendance are tracked in
 | EV-20 | Raw live capture | `src/pwms/docs/go-live/evidence/live-verification-2026-12-10.txt` | Technical Lead | Availability, TLS and header evidence |
 | EV-21 | Reverse proxy config | `deploy/nginx/pwms.conf.example`, `deploy/nginx/README.md` | Operations | HSTS, forwarded protocol, `server_tokens off` |
 | EV-22 | Full test-suite evidence | `src/pwms/docs/go-live/evidence/test-suite-2026-12-10.txt` (SHA-256 `2ed32344…ff659`) | Technical Lead | 1,227 tests passed on Python 3.15.2 |
+| EV-23 | GitHub Actions CI run | `src/pwms/docs/go-live/evidence/ci-run-197-48537528013.txt` (SHA-256 `f76d2213…0c74`) | Technical Lead | Run #197 success on `00d39d2` |
 
 ---
 
@@ -748,6 +752,7 @@ representation of the release at the stated baseline.
 1. Completed UAT form and results workbook (to be attached on completion).
 2. Deployment checklist with execution evidence (Document 03).
 3. Restore rehearsal record (to be attached).
-4. CI run log for the release commit (to be attached).
+4. CI run record for the release commit — attached as item 7.
 5. Live service verification record and raw capture (Document 10).
 6. Full test-suite evidence summary (Python 3.15.2, 1,227 tests).
+7. GitHub Actions CI run #197 record (`00d39d2`, success).

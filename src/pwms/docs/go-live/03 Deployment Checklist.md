@@ -2,11 +2,11 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 03 — Deployment Checklist
-**Version:** 1.3
+**Version:** 1.4
 **Date:** 10 December 2026
 **Owner:** PWMS Technical Lead
 **Classification:** Internal — Official
-**Release baseline:** commit `c6ea620`, application version `0.1.0`
+**Release baseline:** commit `00d39d2`, application version `0.1.0`
 **Execution status:** **Executed** — service live at <https://workflows.parliament.gov.za/>; external verification recorded 10 December 2026 (see [Document 10](./10%20Live%20Service%20Verification%20Record.md) and Appendix F)
 
 ---
@@ -66,14 +66,14 @@
 - [ ] Business Owner has accepted the residual risks in Document 05.
       Initials/date: ______
 - [ ] Release baseline commit/tag identified and frozen.
-      Baseline: `c6ea620` — verified by: ______
+      Baseline: `00d39d2` — verified by: ______
 - [ ] A named rollback decision-maker and a named DBA are available for the whole
       window. Names: ______________________
 
 ### 2.2 Host and platform prerequisites
 
 - [ ] Linux host with the approved OS baseline and patch level.
-- [ ] Python 3.15 (the release interpreter) available and recorded:
+- [ ] Python 3.15.2 (the release interpreter) available and recorded:
       `python3 --version` → ____________
 - [ ] `uv` installed and able to install from `uv.lock`.
 - [ ] Build headers for `python-ldap`:
@@ -97,7 +97,7 @@
 ### 2.3 Release artefact
 
 - [ ] The release commit is checked out on the target host:
-      `git -C /opt/pwms rev-parse HEAD` → `c6ea620...`
+      `git -C /opt/pwms rev-parse HEAD` → `00d39d2...`
 - [ ] No uncommitted local changes that affect the release:
       `git -C /opt/pwms status --short` → reviewed by: ______
 - [ ] The previous release commit/tag and its artefact are recorded for rollback:
@@ -119,8 +119,9 @@ Run from `/opt/pwms`:
       → expected: `No changes detected`
 - [ ] `./.venv/bin/ruff check src/pwms` → expected: `All checks passed!`
 - [ ] `./.venv/bin/ruff format --check src/pwms` → expected: files formatted
-- [ ] Full test suite passes in CI on the release commit (not on the production
-      host). CI run URL/ID: ______________________
+- [x] Full test suite passes in CI on the release commit (not on the production
+      host). CI run: **#197**, <https://github.com/gelie/pwms_project/actions/runs/48537528013>
+      — success on `00d39d2`, 10 Dec 2026.
 - [ ] Evidence host runs Python 3.15.2 (or a later patch) and `.venv/bin/python -c "import oracledb"` succeeds.
 - [ ] No test exclusion: the full 1,227-test suite passes locally; R-07 is closed
       (see Evidence Report §3.3).
@@ -276,7 +277,7 @@ Execute in order. Record the time and result for each step.
 | # | Step | Command / action | Time | Result |
 | --- | --- | --- | --- | --- |
 | 7.1 | Confirm services stopped | `sudo systemctl status pwms.service pwms-tasks.service` |  |  |
-| 7.2 | Update code to the release commit | `git -C /opt/pwms fetch --all && git -C /opt/pwms checkout c6ea620` |  |  |
+| 7.2 | Update code to the release commit | `git -C /opt/pwms fetch --all && git -C /opt/pwms checkout 00d39d2` |  |  |
 | 7.3 | Install dependencies from the lockfile | `cd /opt/pwms && uv sync --frozen` |  |  |
 | 7.4 | Run system checks | `./.venv/bin/python manage.py check` |  |  |
 | 7.5 | Run deployment checks | `DEBUG=False SECURE_SSL_REDIRECT=True ./.venv/bin/python manage.py check --deploy` |  |  |

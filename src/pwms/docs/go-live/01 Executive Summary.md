@@ -2,12 +2,12 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 01 — Executive Summary
-**Version:** 1.2
+**Version:** 1.3
 **Date:** 10 December 2026
 **Status:** Live — post-deployment confirmation
 **Owner:** PWMS Technical Lead
 **Classification:** Internal — Official
-**Baseline:** commit `c6ea620`, application version `0.1.0`
+**Baseline:** commit `00d39d2`, application version `0.1.0`
 
 ---
 
@@ -113,6 +113,7 @@ baseline commit on 10 December 2026:
 | Lint (`ruff check`) | **Pass** — all checks |
 | Format (`ruff format --check`) | **Pass** — 330 files |
 | Automated tests | **1,227 passed** in the full local suite (Python 3.15.2) |
+| GitHub Actions CI | **Success** — run #197 on `00d39d2`: lint, migrations and tests (10 Dec 2026) |
 | CI configuration | Lint, migration and full-test gates defined as hard gates |
 | Audit trail | CRUD, state transitions and domain events all recorded |
 | Security controls | TLS redirect, HSTS, secure/HttpOnly cookies, CSP, frame denial, nosniff, login-required by default |

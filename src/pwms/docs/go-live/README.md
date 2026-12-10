@@ -1,12 +1,13 @@
 # PWMS Go-Live Evidence and Management Pack
 
 **Document pack:** PWMS Go-Live Evidence and Management Pack
-**Version:** 1.3
+**Version:** 1.4
 **Status:** Live — post-deployment evidence pack
 **Date:** 10 December 2026
 **Owner:** PWMS Technical Lead
 **Classification:** Internal — Official
-**Baseline commit:** `c6ea6201c65125fc86470c489da74877b30d92db` (`main`)
+**Baseline commit:** `00d39d2990a83b9c7a9d0d481d77ce8617e3df6f` (`main`)
+**Production observation:** `c6ea620` (service verified live before the `00d39d2` configuration was deployed)
 **Application version:** `0.1.0`
 
 ---
@@ -45,6 +46,10 @@ what external probing cannot prove: UAT sign-off, worker execution, restore
 rehearsal and risk acceptance are **documentary conditions owned by named
 signatories**, not claims made by this pack. Their status is tracked in
 [Document 10 §7](./10%20Live%20Service%20Verification%20Record.md#7-condition-status-after-live-verification).
+
+**Automated gate:** GitHub Actions run **#197** on commit `00d39d2` completed
+**successfully** on 10 December 2026 — lint, migration drift/apply and the full
+test suite all passed. Evidence: [CI run record](./evidence/ci-run-197-48537528013.txt).
 
 ---
 
@@ -91,6 +96,7 @@ main artefacts are:
 | Live production verification | [Document 10](./10%20Live%20Service%20Verification%20Record.md), [raw capture](./evidence/live-verification-2026-12-10.txt) | Proof that the service is live (availability, TLS, headers, routing, API docs) |
 | Reverse proxy remediation | [`deploy/nginx/pwms.conf.example`](../../../../deploy/nginx/pwms.conf.example), [`deploy/nginx/README.md`](../../../../deploy/nginx/README.md) | HSTS, `X-Forwarded-Proto` preservation and `server_tokens off` |
 | Full test-suite evidence | [evidence/test-suite-2026-12-10.txt](./evidence/test-suite-2026-12-10.txt) | 1,227 tests passed on Python 3.15.2; R-07 closed |
+| CI run evidence | [evidence/ci-run-197-48537528013.txt](./evidence/ci-run-197-48537528013.txt) | GitHub Actions run #197 success on `00d39d2` |
 
 ---
 
@@ -108,6 +114,7 @@ baseline commit above. The commands and full results are in
 | Lint | `ruff check src/pwms` | **Pass** — all checks passed |
 | Format | `ruff format --check src/pwms` | **Pass** — 330 files already formatted |
 | Automated tests | 24 test labels | **1,227 tests passed** in 550.6 s (Python 3.15.2) |
+| GitHub Actions CI | Run #197 on `00d39d2`, 10 Dec 2026 | **Success** — lint, migrations and tests |
 | Migration files | `src/pwms/migrations/0*.py` | **73** migrations |
 | Test inventory | `def test_` across the suite | **1,227** test methods in **174** test classes |
 | Management commands | `src/pwms/management/commands/` | **32** commands |
@@ -178,6 +185,7 @@ remain the responsibility of the named owners.
 | 1.1 | 10 Dec 2026 | PWMS Technical Lead | Added live production verification (Document 10), live-status verdict and condition status |
 | 1.2 | 10 Dec 2026 | PWMS Technical Lead | Added HSTS/proxy-header and `server_tokens` remediation; updated risk and checklist status |
 | 1.3 | 10 Dec 2026 | PWMS Technical Lead | Python 3.15.2 upgrade: full 1,227-test suite passes locally; R-07 closed |
+| 1.4 | 10 Dec 2026 | PWMS Technical Lead | Recorded successful GitHub Actions run #197 and advanced the evidence baseline to `00d39d2` |
 
 ### 7.2 Approval status
 

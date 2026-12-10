@@ -2,7 +2,7 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 06 — Governance and Sign-off Record
-**Version:** 1.1
+**Version:** 1.2
 **Date:** 10 December 2026
 **Status:** Live — formal acceptance signatures outstanding
 **Owner:** Project Sponsor
@@ -77,6 +77,7 @@ condition, owner and due date are recorded in the decision log.
 | D-05 |  | Confirm the benefits baseline owner | Benefits must be measured against a baseline | Business Owner / Finance | Proposed |
 | D-06 |  | Approve the change record for production | CAB needs the release scope and rollback | CAB | Proposed |
 | D-07 | 10 Dec 2026 | Record that PWMS is live in production | External verification at 09:33 UTC confirmed HTTPS availability, sign-in page, TLS certificate, headers and API docs | Technical Lead (verification) | Recorded — see Document 10 |
+| D-08 | 10 Dec 2026 | Record the automated quality gate | GitHub Actions run #197 on `00d39d2` passed lint, migrations and tests | Technical Lead | Recorded — see Document 02 |
 
 ---
 
@@ -114,7 +115,7 @@ reviewed at the next Project Board.
 
 | Item | Baseline | Change authority |
 | --- | --- | --- |
-| Release commit | `c6ea6201c65125fc86470c489da74877b30d92db` | Release Manager + Technical Lead |
+| Release commit | `00d39d2990a83b9c7a9d0d481d77ce8617e3df6f` | Release Manager + Technical Lead |
 | Scope | IRPD release scope in Document 04 §3 | Project Board |
 | Evidence pack | Version 1.1, 10 Dec 2026 | Technical Lead |
 | Live verification record | Document 10 + raw capture, 10 Dec 2026 | Technical Lead |
@@ -163,7 +164,7 @@ reviewed at the next Project Board.
 
 ### 7.1 Technical readiness
 
-I confirm that the release at commit `c6ea620` passes the automated quality gates
+I confirm that the release at commit `00d39d2` passes the automated quality gates
 described in the Evidence Report, that the deployment checklist has been prepared,
 and that the technical conditions for go-live are met.
 

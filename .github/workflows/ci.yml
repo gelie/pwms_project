@@ -49,7 +49,7 @@ jobs:
     name: Lint (ruff)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
       # python-ldap (pulled in by django-auth-ldap) ships no wheels, so it has
       # to compile from source — which needs the LDAP/SASL headers and Python's
@@ -62,7 +62,7 @@ jobs:
             libldap2-dev libsasl2-dev python3-dev build-essential
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
           # The project is pinned to Python 3.15; let uv fetch and manage
@@ -99,7 +99,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
       # python-ldap needs LDAP/SASL + Python headers to compile (no wheels).
       - name: Install system build dependencies
@@ -109,7 +109,7 @@ jobs:
             libldap2-dev libsasl2-dev python3-dev build-essential
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
           python-version: "3.15"
@@ -161,7 +161,7 @@ jobs:
           --health-timeout 3s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
       # python-ldap needs LDAP/SASL + Python headers to compile (no wheels).
       - name: Install system build dependencies
@@ -171,7 +171,7 @@ jobs:
             libldap2-dev libsasl2-dev python3-dev build-essential
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 
@@ -216,7 +216,7 @@ jobs:
 
       - name: Upload coverage artefact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: coverage-${{ matrix.python-version }}
           path: .coverage

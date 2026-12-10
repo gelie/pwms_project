@@ -2,7 +2,7 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 05 — Risk and Issue Register
-**Version:** 1.3
+**Version:** 1.5
 **Date:** 10 December 2026
 **Status:** Live — hypercare
 **Owner:** PWMS Technical Lead
@@ -56,7 +56,7 @@ Scores below show **current residual** exposure after the stated mitigation.
 | R-04 | SharePoint version restore and “version tabled” pinning are not available | Functional | 4 | 3 | 12 | **High** | Keep the filed version separately; record as a known limitation; schedule the Graph permission work post-go-live | Business Owner / Technical Lead | Open |
 | R-05 | Oracle organisation mapping leaves some users or groups unresolved | Data | 3 | 3 | 9 | Medium | Run `audit_group_mapping` and `validate_memberships`; maintain `group_aliases.csv`; reconcile in hypercare | Technical Lead | Open |
 | R-06 | Single application host: a host failure takes the service down | Availability | 2 | 5 | 10 | **High** | Maintenance windows; tested restore; consider a standby host or load balancer post-go-live | ICT | Open |
-| R-07 | Local Python 3.15.0b1 + `oracledb` segfault prevents collecting two test labels | Quality | 2 | 2 | 4 | Low | Rely on the CI full-suite run; pin the release interpreter; consider lazy Oracle import | Technical Lead | **Closed** — Python 3.15.2; 1,227 tests pass locally |
+| R-07 | Local Python 3.15.0b1 + `oracledb` segfault prevents collecting two test labels | Quality | 2 | 2 | 4 | Low | Rely on the CI full-suite run; pin the release interpreter; consider lazy Oracle import | Technical Lead | **Closed** — Python 3.15.2 runs the full suite; CI run #197 green |
 | R-08 | Logrotate references `pwms-web.service` / `pwms-worker.service` while units are `pwms.service` / `pwms-tasks.service` | Operations | 3 | 2 | 6 | Medium | Align the names or the postrotate command; test `logrotate -d` | Operations | Open |
 | R-09 | No dependency vulnerability or secret scanning in CI | Security | 3 | 4 | 12 | **High** | Add `pip-audit` and a secret scanner; run once before go-live if possible; accept if not | Security | Open |
 | R-10 | LDAP connection does not validate the server certificate (`OPT_X_TLS_ALLOW`) | Security | 2 | 4 | 8 | Medium | Restrict to the controlled internal network; prefer LDAPS/STARTTLS with validation; record acceptance | Security | Open |
@@ -81,7 +81,7 @@ Scores below show **current residual** exposure after the stated mitigation.
 
 | ID | Issue | Date raised | Severity | Impact | Action | Owner | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| I-01 | Local test collection segfaults in `oracledb` on Python 3.15.0b1 | 10 Dec 2026 | Medium | Two test labels not runnable locally | Confirm a green full-suite CI run; pin the interpreter; consider lazy import | Technical Lead | **Closed** — Python 3.15.2 imports `oracledb`; full 1,227-test suite green |
+| I-01 | Local test collection segfaults in `oracledb` on Python 3.15.0b1 | 10 Dec 2026 | Medium | Two test labels not runnable locally | Confirm a green full-suite CI run; pin the interpreter; consider lazy import | Technical Lead | **Closed** — Python 3.15.2; CI run #197 green |
 | I-02 | Logrotate service names do not match the installed units | 10 Dec 2026 | Medium | Log reopen is a silent no-op | Update the logrotate config and test | Operations | Open |
 | I-03 | A full local database dump (`local_pwms.sql`, ~11 MB) and a referral CSV are on the host | 10 Dec 2026 | High | Potential exposure of operational data | Remove or secure; confirm not in the release artefact; restrict access | DBA / Technical Lead | Open |
 | I-04 | The checked-in `.coverage` file references a developer path and cannot be reported | 10 Dec 2026 | Low | No local coverage number | Regenerate in CI; add `fail_under` when trusted | Technical Lead | Open |
@@ -89,6 +89,7 @@ Scores below show **current residual** exposure after the stated mitigation.
 | I-06 | HSTS header absent at live verification | 10 Dec 2026 | Medium | Browsers not instructed to enforce HTTPS | Proxy config prepared; deploy and verify | ICT / Security | Mitigation implemented — pending deployment |
 | I-07 | `/api/v1/docs` returns `200` without authentication | 10 Dec 2026 | Medium | API surface is discoverable | Restrict at the proxy or accept formally | Security Officer | Open |
 | I-08 | `Server: nginx/1.20.1` discloses the proxy version | 10 Dec 2026 | Low | Minor reconnaissance aid | `server_tokens off;` prepared; deploy and verify | ICT Operations | Mitigation implemented — pending deployment |
+| I-09 | CI warns that `actions/checkout@v4`, `actions/upload-artifact@v4` and `astral-sh/setup-uv@v5` target deprecated Node.js 20 | 10 Dec 2026 | Low | Actions forced onto Node.js 24; may break on a future runner change | Updated to `checkout@v7.0.1`, `upload-artifact@v7.0.2`, `setup-uv@v10.4.2` (all `node24`); confirm on the next CI run | Technical Lead | Fixed — pending CI confirmation |
 
 ---
 
@@ -155,3 +156,5 @@ tolerated for the go-live.
 | 1.1 | 10 Dec 2026 | Added live-verification findings R-22 to R-24 and issues I-06 to I-08; updated status for hypercare | Technical Lead |
 | 1.2 | 10 Dec 2026 | Recorded HSTS/proxy-header and `server_tokens` remediation as implemented in the repository, pending deployment | Technical Lead |
 | 1.3 | 10 Dec 2026 | Closed R-07/I-01: Python 3.15.2 runs the full 1,227-test suite locally | Technical Lead |
+| 1.4 | 10 Dec 2026 | Recorded CI run #197 success; added Node.js 20 action-deprecation issue I-09 | Technical Lead |
+| 1.5 | 10 Dec 2026 | Updated CI actions to Node 24 releases (checkout v7.0.1, upload-artifact v7.0.2, setup-uv v10.4.2) | Technical Lead |

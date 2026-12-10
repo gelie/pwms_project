@@ -1,5 +1,7 @@
 # PWMS — Parliamentary Workflow Management System
 
+[![CI](https://github.com/gelie/pwms_project/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gelie/pwms_project/actions/workflows/ci.yml)
+
 PWMS is a Django-based parliamentary workflow management system that models how
 legislative instruments (delegation reports, international resolutions,
 international agreements and bills today; Motions, Questions planned) move
@@ -235,6 +237,11 @@ See [Technical Stack](src/pwms/docs/Technical%20Stack.md#testing).
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and
 pull request, in order of cost:
+
+Latest run: **#197 on `00d39d2` — success** (10 December 2026): lint, migrations
+and the full test suite all passed. The workflow actions were then updated to
+Node 24 releases (`checkout@v7.0.1`, `upload-artifact@v7.0.2`,
+`setup-uv@v10.4.2`); the next run confirms that maintenance change.
 
 1. **Lint** — `ruff check` and `ruff format --check`.
 2. **Migrations** — `makemigrations --check --dry-run` (models must not have

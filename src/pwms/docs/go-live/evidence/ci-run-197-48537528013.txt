@@ -1,0 +1,55 @@
+PWMS — GITHUB ACTIONS CI RUN — EVIDENCE
+=======================================
+
+Repository : gelie/pwms_project
+Workflow   : CI (.github/workflows/ci.yml)
+Run        : #197
+Run ID     : 48537528013
+Event      : workflow_dispatch
+Branch     : main
+Commit     : 00d39d2990a83b9c7a9d0d481d77ce8617e3df6f
+Actor      : gelie
+Started    : 2026-12-10T11:39:06Z
+Completed  : 2026-12-10T11:42:17Z
+Conclusion : success
+Run URL    : https://github.com/gelie/pwms_project/actions/runs/48537528013
+
+Jobs
+----
+| Job                          | Result  | Started              | Completed            |
+| ---------------------------- | ------- | -------------------- | -------------------- |
+| Lint (ruff)                  | success | 2026-12-10T11:39:23Z | 2026-12-10T11:39:43Z |
+| Migrations up to date        | success | 2026-12-10T11:39:23Z | 2026-12-10T11:40:15Z |
+| Tests (Python 3.15)          | success | 2026-12-10T11:39:23Z | 2026-12-10T11:42:17Z |
+
+Successful steps included:
+
+- `ruff check`
+- `ruff format --check`
+- `makemigrations --check --dry-run`
+- `migrate --no-input`
+- full test suite (the workflow's 24-label set)
+- coverage report
+- upload coverage artefact
+
+The test job is the same full label set measured locally at 1,227 tests. The
+job-level API confirms success; the per-test log requires repository admin
+rights and was not downloaded.
+
+Non-blocking annotation
+-----------------------
+One warning was recorded against the Tests job:
+
+> Node.js 20 is deprecated. The following actions target Node.js 20 but are
+> being forced to run on Node.js 24: actions/checkout@v4,
+> actions/upload-artifact@v4, astral-sh/setup-uv@v5.
+
+This does not affect the run result. Updating those action versions is a
+maintenance item, not a release blocker.
+
+Source
+------
+GitHub Actions REST API: run endpoint
+`/repos/gelie/pwms_project/actions/runs/48537528013`, jobs endpoint
+`/repos/gelie/pwms_project/actions/runs/48537528013/jobs`, and the check-run
+annotations endpoint. Retrieved 10 December 2026 after the run completed.

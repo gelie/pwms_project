@@ -2,7 +2,7 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 10 — Live Service Verification Record
-**Version:** 1.2
+**Version:** 1.3
 **Date:** 10 December 2026
 **Owner:** PWMS Technical Lead
 **Classification:** Internal — Official
@@ -48,6 +48,7 @@ It is deliberately limited in what it claims:
 | Web tier observed | `nginx/1.20.1` reverse proxy in front of the Django app |
 | TLS certificate | DigiCert Global G2; `CN=*.parliament.gov.za` (BCX) |
 | Certificate validity | 16 October 2026 to 2 May 2027 |
+| CI evidence | GitHub Actions run #197 on `00d39d2` — success (10 Dec 2026) |
 | Verification scope | Availability, transport, TLS, headers, routing, static assets, API docs |
 | Out of scope | Credentialed business transactions, worker execution, database restore |
 
@@ -238,6 +239,7 @@ and summarised in Appendix C of that document.
 | Raw capture | [`evidence/live-verification-2026-12-10.txt`](./evidence/live-verification-2026-12-10.txt) |
 | Raw capture size | 4,596 bytes |
 | SHA-256 | `0c6fe663414d71af4004e8432a3d5a2fe4be37ced7dde868591e6ae6931c36b1` |
+| CI evidence | [`evidence/ci-run-197-48537528013.txt`](./evidence/ci-run-197-48537528013.txt) — SHA-256 `f76d2213…0c74` |
 | Capture window | 2026-12-10T09:33:32Z (single pass) |
 | Authentication used | None |
 | Data modified | None |
