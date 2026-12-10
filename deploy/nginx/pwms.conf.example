@@ -1,0 +1,79 @@
+# PWMS reverse proxy — reference nginx configuration
+#
+# Install as /etc/nginx/conf.d/pwms.conf after replacing the host name if needed.
+# In the Parliament deployment TLS is terminated by the edge/ADC, and nginx
+# receives HTTP. nginx must therefore preserve the edge's X-Forwarded-Proto
+# value: Django's SecurityMiddleware only emits HSTS when it sees the request as
+# secure, and the old `proxy_set_header X-Forwarded-Proto $scheme;` overwrote
+# the edge's `https` with `http`.
+#
+# Validate with: sudo nginx -t
+# Reload with:   sudo systemctl reload nginx
+#
+# Do not add `includeSubDomains` or `preload` to HSTS on parliament.gov.za until
+# every host under the shared wildcard is HTTPS-only and the domain is eligible.
+
+# Applies to every server block in this http context, including the default
+# server, so no vhost advertises the nginx version.
+server_tokens off;
+
+# Prefer the scheme supplied by the edge; fall back to nginx's own scheme when
+# the request reaches nginx directly (for example, when nginx terminates TLS).
+map $http_x_forwarded_proto $pwms_forwarded_proto {
+    default $http_x_forwarded_proto;
+    ""      $scheme;
+}
+
+upstream pwms_app {
+    server 127.0.0.1:8000 fail_timeout=0;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    # Match both names: the edge may forward either the public host or the
+    # internal/dev name, and the live host config currently uses the latter.
+    server_name workflows.parliament.gov.za workflows-dev.parliament.gov.za;
+
+    client_max_body_size 20M;
+
+    # HSTS. Django also sends this once it sees X-Forwarded-Proto: https; the
+    # proxy-level header covers proxy-generated responses (for example, a 502)
+    # and keeps the control in place even if the application setting regresses.
+    # Keep max-age aligned with SECURE_HSTS_SECONDS.
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    # ---- Static files (served directly by nginx) ----
+    location /static/ {
+        alias /opt/pwms/staticfiles/;
+        access_log off;
+        expires 30d;
+        # A location-level add_header disables inheritance, so repeat HSTS.
+        add_header Cache-Control "public, immutable";
+        add_header Strict-Transport-Security "max-age=31536000" always;
+    }
+
+    # ---- Media files ----
+    location /media/ {
+        alias /opt/pwms/media/;
+        access_log off;
+        expires 7d;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+    }
+
+    # ---- Proxy everything else to Gunicorn ----
+    location / {
+        proxy_pass http://pwms_app;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $pwms_forwarded_proto;
+        proxy_redirect off;
+        proxy_read_timeout 90;
+
+        # The server-level HSTS header above is authoritative; hide the
+        # application's copy so the response carries exactly one value.
+        proxy_hide_header Strict-Transport-Security;
+    }
+}

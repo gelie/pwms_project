@@ -1,0 +1,40 @@
+PWMS — FULL TEST SUITE — EVIDENCE SUMMARY
+==========================================
+
+Captured    : 2026-12-10 (UTC)
+Host        : /opt/pwms evidence host
+Interpreter : Python 3.15.2
+oracledb    : 26.2.0 (separate import check exited 0)
+Database    : PostgreSQL test database (test_pwms)
+
+Command
+-------
+.venv/bin/python manage.py test \
+  pwms.tests pwms.tests_api pwms.tests_attachments pwms.tests_authentication \
+  pwms.tests_bill_folders pwms.tests_detail pwms.tests_detail_actions \
+  pwms.tests_executive pwms.tests_messages pwms.tests_notifications \
+  pwms.tests_referral_access pwms.tests_referrals pwms.tests_reports \
+  pwms.tests_reset_groups pwms.tests_reset_site_members pwms.tests_state_colors \
+  pwms.tests_transitions pwms.tests_bill_webhooks pwms.tests_groups \
+  pwms.tests_management_commands pwms.tests_meetings \
+  pwms.tests_notification_audience pwms.tests_workflow_share \
+  pwms.tests_security_headers
+
+Observed result (tail)
+----------------------
+----------------------------------------------------------------------
+Ran 1227 tests in 550.581s
+
+OK
+Destroying test database for alias 'default' ('test_pwms')...
+----------------------------------------------------------------------
+
+Notes
+-----
+- This file records the observed summary line, not the complete per-test log.
+- 1,227 = 1,222 previously inventoried test methods + 5 new HSTS tests.
+- The run includes `pwms.tests` and `pwms.tests_executive`, which previously
+  segfaulted during `oracledb` import on Python 3.15.0b1. Both now collect and
+  pass on Python 3.15.2.
+- Log lines containing "PermissionDenied" or "Forbidden" are expected output
+  from negative authorisation tests; they are not failures.

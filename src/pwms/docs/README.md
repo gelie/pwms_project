@@ -23,6 +23,25 @@ order, or used as reference while developing.
   sync: backups, exports, reset vs. re-seed, alias mapping, reconnection of
   workflow types and records, validation and rollback.
 
+## Go-live and management pack
+
+These documents record the go-live decision, the live service verification and
+post-launch management. Start at the [pack index](./go-live/README.md).
+
+| Document | Contents |
+| --- | --- |
+| [Go-live pack index](./go-live/README.md) | Document control, evidence map, readiness verdict, conditions and approvals |
+| [Executive Summary](./go-live/01%20Executive%20Summary.md) | The decision, scope, evidence highlights, benefits, risks and recommendation |
+| [Go-Live Readiness Evidence Report](./go-live/02%20Go-Live%20Readiness%20Evidence%20Report.md) | Body of proof: requirement traceability, functional/security/technical evidence, limitations |
+| [Deployment Checklist](./go-live/03%20Deployment%20Checklist.md) | Pre-flight, cutover, smoke tests, rollback and sign-off |
+| [Project Status Report](./go-live/04%20Project%20Status%20Report.md) | Scope, schedule, quality, risks, decisions and next period |
+| [Risk and Issue Register](./go-live/05%20Risk%20and%20Issue%20Register.md) | Scored risks, issues, assumptions and dependencies |
+| [Governance and Sign-off Record](./go-live/06%20Governance%20and%20Sign-off%20Record.md) | RACI, gates, decision log, change control and signatures |
+| [Operational Support and Handover Plan](./go-live/07%20Operational%20Support%20and%20Handover%20Plan.md) | Support model, severities, monitoring, backup/restore and handover |
+| [Benefits Realisation and KPI Framework](./go-live/08%20Benefits%20Realisation%20and%20KPI%20Framework.md) | Benefits, KPIs, baselines, targets and measurement |
+| [Communication and Training Plan](./go-live/09%20Communication%20and%20Training%20Plan.md) | Stakeholders, cutover communications, training and hypercare |
+| [Live Service Verification Record](./go-live/10%20Live%20Service%20Verification%20Record.md) | Observed proof of live, raw capture, findings and remaining documentary conditions |
+
 ## User-facing documents
 
 These are written for end users rather than developers, and are the only ones

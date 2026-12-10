@@ -1,0 +1,36 @@
+[Unit]
+Description=PWMS Background Tasks (process_tasks)
+After=network.target pwms.service
+Requires=pwms.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+User=admgelie
+Group=admgelie
+WorkingDirectory=/opt/pwms/src/pwms
+#EnvironmentFile=/opt/pwms/.env
+EnvironmentFile=/etc/pwms/pwms.env
+#ExecStart=/opt/pwms/.venv/bin/python manage.py process_tasks
+ExecStart=/opt/pwms/start_process_tasks.sh
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Resource limits
+Nice=10
+CPUSchedulingPolicy=idle
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+# Security
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

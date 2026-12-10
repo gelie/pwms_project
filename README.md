@@ -10,7 +10,8 @@ Every workflow instance shares one schema, one reusable *state machine*, and a
 ContentType-linked RBAC layer, and everything that happens to an instrument is
 **fully audited** (CRUD history + state-transition events).
 
-> **Status:** active early development (`0.1.0`). The workflow/RBAC/audit core,
+> **Status:** live in production (`0.1.0`) at
+> <https://workflows.parliament.gov.za/>. The workflow/RBAC/audit core,
 > Active Directory sign-in with a local fallback, in-app alerts and an
 > append-only outbound-email log (queued alerts and explicit report/record
 > shares), SharePoint document attachments (with version history), a
@@ -123,12 +124,14 @@ The self-documentation lives in [`pwms/docs/`](src/pwms/docs/):
 | [Training Manual](src/pwms/docs/Training%20Manual.md) | The IRPD training course: objectives and outcomes, modules, exercises, assessment |
 | [Quick Reference Card](src/pwms/docs/Quick%20Reference%20Card.pdf) | Printable one-page A4 wall card for the section ([HTML source](src/pwms/docs/Quick%20Reference%20Card.html)) |
 | [UAT Form](src/pwms/docs/UAT%20Form.pdf) | User acceptance testing form for the IRPD section, with the results workbook ([HTML source](src/pwms/docs/UAT%20Form.html), [workbook](src/pwms/docs/UAT%20Form.xlsx)) |
+| [Go-Live Evidence and Management Pack](src/pwms/docs/go-live/README.md) | Executive summary, readiness evidence, deployment checklist, status, risk, governance, support, benefits and communication documents; live service verification with raw capture |
+| [Reverse proxy configuration](deploy/nginx/README.md) | nginx reference config, HSTS/proxy-header fix and `server_tokens off` |
 
 ---
 
 ## Quickstart
 
-Requirements: Python ≥ 3.14, [uv](https://docs.astral.sh/uv/), PostgreSQL and
+Requirements: Python ≥ 3.14 (the release is tested on 3.15.2), [uv](https://docs.astral.sh/uv/), PostgreSQL and
 Redis. Redis backs the shared cache used by the PWMS API's per-key
 throttling; leave `REDIS_URL` blank to fall back to an in-process cache (fine for
 single-process development, not for production).
@@ -154,6 +157,13 @@ IDNO_HMAC_KEY=change-me-too
 # keys are required. IDNO_ENC_KEY must be a Fernet key — generate one with:
 #   python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 IDNO_ENC_KEY=change-me-too
+# HSTS. Production TLS terminates at the edge, so the reverse proxy must forward
+# X-Forwarded-Proto: https (see deploy/nginx/pwms.conf.example). Do not enable
+# includeSubDomains or preload on the shared parliament.gov.za wildcard until
+# every host under it is HTTPS-only.
+SECURE_HSTS_SECONDS=31536000
+SECURE_HSTS_INCLUDE_SUBDOMAINS=False
+SECURE_HSTS_PRELOAD=False
 # PWMS API: access tokens live 60 minutes, refresh tokens 24 hours; the
 # token endpoint is rate-limited per client IP.
 EXTERNAL_API_ACCESS_TOKEN_TTL_MINUTES=60
@@ -212,7 +222,8 @@ importable via the editable install):
   pwms.tests_bill_folders pwms.tests_detail pwms.tests_detail_actions \
   pwms.tests_executive pwms.tests_meetings pwms.tests_messages \
   pwms.tests_notifications pwms.tests_referral_access pwms.tests_referrals \
-  pwms.tests_reports pwms.tests_reset_groups pwms.tests_reset_site_members \
+  pwms.tests_reports pwms.tests_security_headers pwms.tests_reset_groups \
+  pwms.tests_reset_site_members \
   pwms.tests_state_colors pwms.tests_transitions pwms.tests_workflow_share
 ```
 

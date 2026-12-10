@@ -1,0 +1,31 @@
+[Unit]
+Description=PWMS Web Application (Gunicorn)
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+User=admgelie
+Group=admgelie
+WorkingDirectory=/opt/pwms/src/pwms
+#EnvironmentFile=/opt/pwms/.env
+EnvironmentFile=/etc/pwms/pwms.env
+ExecStart=/opt/pwms/start_pwms.sh
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+
+# Restart policy
+Restart=always
+RestartSec=5
+
+# Resource limits
+Nice=5
+
+# Security
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

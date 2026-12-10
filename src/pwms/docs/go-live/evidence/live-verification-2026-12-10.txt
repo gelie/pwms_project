@@ -1,0 +1,136 @@
+PWMS — LIVE SERVICE VERIFICATION — RAW COMMAND CAPTURE
+=======================================================
+
+Service URL : https://workflows.parliament.gov.za/
+Captured    : 2026-12-10T09:33:32Z (UTC)
+Capture host: /opt/pwms evidence host (Linux)
+Method      : unauthenticated HTTP/TLS probes; no credentials used
+Baseline    : commit c6ea6201c65125fc86470c489da74877b30d92db (main)
+App version : 0.1.0
+
+This file is the raw output behind Document 10. It records observed results only.
+No authenticated business-transaction testing is represented here; those tests are
+recorded by named testers in the Deployment Checklist (Document 03, section 8).
+
+
+1. UTC TIMESTAMP
+----------------
+2026-12-10T09:33:32Z
+
+
+2. DNS RESOLUTION
+-----------------
+$ getent hosts workflows.parliament.gov.za
+192.168.2.120   workflows.parliament.gov.za
+
+
+3. HTTP -> HTTPS REDIRECT
+-------------------------
+$ curl -sS -o /dev/null -D - --max-time 20 http://workflows.parliament.gov.za/
+HTTP/1.1 301 Moved Permanently
+Location: https://workflows.parliament.gov.za:443/
+Content-Length: 98
+Content-Type: text/html
+
+
+4. HTTPS ROOT RESPONSE HEADERS
+------------------------------
+$ curl -sS -o /dev/null -D - --max-time 20 https://workflows.parliament.gov.za/
+HTTP/1.1 302 Found
+Server: nginx/1.20.1
+Date: Thu, 10 Dec 2026 09:33:32 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 0
+Connection: keep-alive
+Location: /pwms/login/?next=/
+X-Frame-Options: DENY
+Vary: Cookie
+Content-Security-Policy: manifest-src 'self'; script-src 'self'; default-src 'self'; frame-ancestors 'none'; style-src 'self' https://use.typekit.net https://p.typekit.net; font-src 'self' data: https://use.typekit.net; base-uri 'self'; script-src-attr 'unsafe-inline'; worker-src 'self'; object-src 'none'; style-src-attr 'unsafe-inline'; form-action 'self'; connect-src 'self'; img-src 'self' data: https://p.typekit.net
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: cookiesession1=678A3E5DAB272425041F61325BDFA6CA;Expires=Fri, 10 Dec 2027 09:33:32 GMT;Path=/;HttpOnly
+
+Note: no Strict-Transport-Security header is present in the response.
+
+
+5. RESPONSE TIMING
+------------------
+$ curl -sS -o /dev/null -w '<format>' --max-time 20 https://workflows.parliament.gov.za/
+http_code=302 dns=0.000677s connect=0.000892s tls=0.013258s
+ttfb=0.015744s total=0.015780s size=0
+
+
+6. TLS CERTIFICATE
+------------------
+$ openssl s_client -connect workflows.parliament.gov.za:443 \
+    -servername workflows.parliament.gov.za
+issuer=C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1
+subject=C=ZA, ST=Gauteng, L=Centurion, O=BCX, CN=*.parliament.gov.za
+notBefore=Oct 16 00:00:00 2026 GMT
+notAfter=May  2 23:59:59 2027 GMT
+serial=0E9DA4492185C44D4F533BE1BD1DAF42
+X509v3 Subject Alternative Name:
+    DNS:*.parliament.gov.za
+
+
+7. ROUTING AND AUTHENTICATION BOUNDARY
+--------------------------------------
+$ curl -sS -o /dev/null -w '<format>' https://workflows.parliament.gov.za/pwms/login/
+http_code=200 type=text/html; charset=utf-8 size=11689
+
+$ curl -sS -o /dev/null -w '<format>' https://workflows.parliament.gov.za/admin/
+http_code=302 redirect=https://workflows.parliament.gov.za/admin/login/?next=/admin/
+
+$ curl -sS -o /dev/null -w '<format>' https://workflows.parliament.gov.za/
+http_code=302 redirect=/pwms/login/?next=/
+
+
+8. STATIC ASSET DELIVERY
+------------------------
+$ curl -sS -o /dev/null -w '<format>' \
+    https://workflows.parliament.gov.za/static/admin/css/base.css
+http_code=200 type=text/css size=24538
+
+
+9. API DOCUMENTATION
+--------------------
+$ curl -sS -o /dev/null -w '<format>' \
+    https://workflows.parliament.gov.za/api/v1/docs
+http_code=200 redirect=
+
+$ curl -sS https://workflows.parliament.gov.za/api/v1/docs | grep -o -i -E '<title>[^<]*</title>|swagger|pwms'
+<title>PWMS API</title>
+swagger
+swagger
+swagger
+swagger
+
+
+10. PROTOCOL AND OPTIONAL ENDPOINTS
+-----------------------------------
+$ curl -sS -o /dev/null -w '<format>' --http2 \
+    https://workflows.parliament.gov.za/pwms/login/
+http_version=1.1
+
+$ curl -sS -o /dev/null -w '<format>' https://workflows.parliament.gov.za/robots.txt
+http_code=404
+
+$ curl -sS -o /dev/null -w '<format>' \
+    https://workflows.parliament.gov.za/.well-known/security.txt
+http_code=404
+
+
+11. LOGIN PAGE CONTENT (EXTRACT)
+--------------------------------
+The root redirect serves a page containing the following visible text:
+
+    PARLIAMENT WORKFLOW MANAGEMENT SYSTEM
+    Sign in
+    Username or email
+    Password
+    Sign in
+    Parliament of South Africa ©
+
+
+END OF RAW CAPTURE

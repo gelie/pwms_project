@@ -49,11 +49,21 @@ else:
 
 # Security headers
 SECURE_SSL_REDIRECT = config("SECURE_SSL_REDIRECT", default=False, cast=bool)
+# Django sends HSTS only on requests it sees as secure. In production TLS is
+# terminated at the edge, so the reverse proxy must forward
+# `X-Forwarded-Proto: https` (see deploy/nginx/pwms.conf.example).
 SECURE_HSTS_SECONDS = config("SECURE_HSTS_SECONDS", default=31536000, cast=int)
+# `parliament.gov.za` is a shared wildcard. Extending HSTS to subdomains or
+# submitting for preload affects every host under it, so both are opt-in only.
 SECURE_HSTS_INCLUDE_SUBDOMAINS = config(
-    "SECURE_HSTS_INCLUDE_SUBDOMAINS", default=True, cast=bool
+    "SECURE_HSTS_INCLUDE_SUBDOMAINS", default=False, cast=bool
 )
-SECURE_HSTS_PRELOAD = config("SECURE_HSTS_PRELOAD", default=True, cast=bool)
+SECURE_HSTS_PRELOAD = config("SECURE_HSTS_PRELOAD", default=False, cast=bool)
+# `check --deploy` warns when the two HSTS extensions above are False (W005,
+# W021). That is deliberate here: extending HSTS to every
+# `*.parliament.gov.za` host, or submitting the shared wildcard for preload,
+# requires a domain-wide decision. Silence only these two advisory checks.
+SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_BROWSER_XSS_FILTER = True
 SESSION_COOKIE_SECURE = config("SESSION_COOKIE_SECURE", default=True, cast=bool)

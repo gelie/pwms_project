@@ -47,6 +47,7 @@ coverage: ## Run the suite under coverage and print a report
 		pwms.tests_referral_access \
 		pwms.tests_referrals \
 		pwms.tests_reports \
+		pwms.tests_security_headers \
 		pwms.tests_reset_groups \
 		pwms.tests_reset_site_members \
 		pwms.tests_state_colors \
