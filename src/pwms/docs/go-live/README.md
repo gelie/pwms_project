@@ -1,7 +1,7 @@
 # PWMS Go-Live Evidence and Management Pack
 
 **Document pack:** PWMS Go-Live Evidence and Management Pack
-**Version:** 1.5
+**Version:** 1.6
 **Status:** Live — post-deployment evidence pack
 **Date:** 10 December 2026
 **Owner:** PWMS Technical Lead
@@ -51,7 +51,9 @@ signatories**, not claims made by this pack. Their status is tracked in
 **successfully** on 10 December 2026 — lint, migration drift/apply and the full
 test suite all passed. Evidence: [CI run record](./evidence/ci-run-197-48537528013.txt).
 Run **#198** on `0ba52ad` then confirmed the Node 24 action update with no
-annotations.
+annotations. Dependency scanning (`uv audit --locked`) now reports **0
+vulnerabilities in 90 packages** after the stale `requirements.txt` export was
+regenerated; evidence: [dependency audit](./evidence/dependency-audit-2026-12-10.txt).
 
 ---
 
@@ -99,6 +101,7 @@ main artefacts are:
 | Reverse proxy remediation | [`deploy/nginx/pwms.conf.example`](../../../../deploy/nginx/pwms.conf.example), [`deploy/nginx/README.md`](../../../../deploy/nginx/README.md) | HSTS, `X-Forwarded-Proto` preservation and `server_tokens off` |
 | Full test-suite evidence | [evidence/test-suite-2026-12-10.txt](./evidence/test-suite-2026-12-10.txt) | 1,227 tests passed on Python 3.15.2; R-07 closed |
 | CI run evidence | [evidence/ci-run-197-48537528013.txt](./evidence/ci-run-197-48537528013.txt) | GitHub Actions run #197 success on `00d39d2` |
+| Dependency audit | [evidence/dependency-audit-2026-12-10.txt](./evidence/dependency-audit-2026-12-10.txt) | 59 Dependabot alerts traced to stale export; post-fix scans clean |
 
 ---
 
@@ -189,6 +192,7 @@ remain the responsibility of the named owners.
 | 1.3 | 10 Dec 2026 | PWMS Technical Lead | Python 3.15.2 upgrade: full 1,227-test suite passes locally; R-07 closed |
 | 1.4 | 10 Dec 2026 | PWMS Technical Lead | Recorded successful GitHub Actions run #197 and advanced the evidence baseline to `00d39d2` |
 | 1.5 | 10 Dec 2026 | PWMS Technical Lead | Confirmed Node 24 action update with CI run #198 (no annotations); I-09 closed |
+| 1.6 | 10 Dec 2026 | PWMS Technical Lead | Recorded dependency audit: 59 Dependabot alerts traced to a stale export; regenerated requirements.txt and added audit/freshness gates |
 
 ### 7.2 Approval status
 

@@ -2,7 +2,7 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 02 — Go-Live Readiness Evidence Report (body of proof)
-**Version:** 1.4
+**Version:** 1.5
 **Date:** 10 December 2026
 **Status:** Pre-cutover evidence retained; live verification and CI run added
 **Owner:** PWMS Technical Lead
@@ -98,6 +98,7 @@ environment. The results below are the observed output, not a target.
 | E-07 | `manage.py check --deploy` with the current local `.env` | Two warnings: `security.W008` (`SECURE_SSL_REDIRECT` not True) and `security.W018` (`DEBUG` True) — expected for a local checkout; cleared by E-02 |
 | E-08 | Live production probes (Document 10, 10 Dec 2026 09:33 UTC) | HTTPS login `200`; HTTP→HTTPS `301`; root `302` to sign-in; TLS valid; CSP/DENY/nosniff present; HSTS absent (O-01); API docs `200` |
 | E-09 | GitHub Actions CI run #197 on `00d39d2` | `success` — Lint (ruff), Migrations up to date, and Tests (Python 3.15) all passed |
+| E-10 | Dependency audit after regenerating `requirements.txt` | `uv audit --locked`: **0 vulnerabilities** in 90 packages; OSV scan: **0**; `pip-audit`: **no known vulnerabilities** |
 
 The exact test label set for E-06 is:
 
@@ -435,6 +436,11 @@ in [`TODO.md`](../../../../TODO.md).
 ### 7.4 Dependency and build posture
 
 - Dependencies are pinned in `uv.lock`; CI installs with `uv sync --frozen`.
+- `requirements.txt` is a generated export of `uv.lock`. CI regenerates it and
+  fails if the committed export differs, so Dependabot never scans stale pins.
+- `uv audit --locked` runs in CI against OSV. On 10 December 2026 it reported
+  **0 vulnerabilities in 90 packages** after the stale export was regenerated
+  (see [dependency audit evidence](./evidence/dependency-audit-2026-12-10.txt)).
 - `python-ldap` has no wheels and requires `libldap2-dev libsasl2-dev python3-dev
   build-essential` on every build host. This is documented in the CI workflow and
   must be in the deployment prerequisites.
@@ -703,6 +709,7 @@ Training delivery and attendance are tracked in
 | EV-21 | Reverse proxy config | `deploy/nginx/pwms.conf.example`, `deploy/nginx/README.md` | Operations | HSTS, forwarded protocol, `server_tokens off` |
 | EV-22 | Full test-suite evidence | `src/pwms/docs/go-live/evidence/test-suite-2026-12-10.txt` (SHA-256 `2ed32344…ff659`) | Technical Lead | 1,227 tests passed on Python 3.15.2 |
 | EV-23 | GitHub Actions CI run | `src/pwms/docs/go-live/evidence/ci-run-197-48537528013.txt` (SHA-256 `f76d2213…0c74`) | Technical Lead | Run #197 success on `00d39d2` |
+| EV-24 | Dependency audit and Dependabot remediation | `src/pwms/docs/go-live/evidence/dependency-audit-2026-12-10.txt` (SHA-256 `652ef60f…01f8`) | Technical Lead | 59 Dependabot alerts traced to stale export; post-fix scans clean |
 
 ---
 
@@ -756,3 +763,4 @@ representation of the release at the stated baseline.
 5. Live service verification record and raw capture (Document 10).
 6. Full test-suite evidence summary (Python 3.15.2, 1,227 tests).
 7. GitHub Actions CI run #197 record (`00d39d2`, success).
+8. Dependency audit and Dependabot remediation record (0 vulnerabilities after fix).

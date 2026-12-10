@@ -212,8 +212,13 @@ Then open:
 make test          # the full CI suite (needs PostgreSQL)
 make coverage      # same, under coverage with a report
 make lint          # ruff check + format check
-make check         # everything CI runs, in order: lint -> migrations -> tests
+make audit         # uv audit --locked (OSV vulnerability scan)
+make requirements-check  # fail if requirements.txt is stale
+make check         # everything CI runs, in order
 ```
+
+If you change a dependency, run `make requirements` to regenerate
+`requirements.txt` from `uv.lock` before committing.
 
 The equivalent raw command, run from the repo root (`pwms.*` modules are
 importable via the editable install):
@@ -243,13 +248,18 @@ and the full test suite passed, with no annotations. The Node 24 action update
 (`checkout@v7.0.1`, `upload-artifact@v7.0.2`, `setup-uv@v10.4.2`) is confirmed.
 
 1. **Lint** — `ruff check` and `ruff format --check`.
-2. **Migrations** — `makemigrations --check --dry-run` (models must not have
+2. **Requirements freshness** — regenerate `requirements.txt` from `uv.lock`
+   and fail if the committed export differs.
+3. **Dependency audit** — `uv audit --locked` against OSV; a known
+   vulnerability is a hard failure.
+4. **Migrations** — `makemigrations --check --dry-run` (models must not have
    drifted from the migrations) then `migrate` against the service database.
-3. **Tests** — the full suite above against a PostgreSQL service, under
+5. **Tests** — the full suite above against a PostgreSQL service, under
    `coverage` (configuration in `pyproject.toml`).
 
-All three are hard gates: `ruff check`, `ruff format --check` and
-`makemigrations --check` are clean, so any regression fails the build.
+All five are hard gates: `ruff check`, `ruff format --check`,
+`makemigrations --check`, the requirements freshness check and the dependency
+audit are clean, so any regression fails the build.
 
 `python-ldap` (via `django-auth-ldap`) ships no wheels, so every CI job installs
 `libldap2-dev libsasl2-dev python3-dev build-essential` before `uv sync`. The

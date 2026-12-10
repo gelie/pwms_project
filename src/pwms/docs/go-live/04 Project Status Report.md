@@ -2,7 +2,7 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 04 — Project Status Report
-**Version:** 1.4
+**Version:** 1.5
 **Reporting period:** to 10 December 2026
 **Status:** Live — hypercare
 **Prepared by:** PWMS Technical Lead
@@ -18,7 +18,7 @@
 | **Scope** | 🟢 Green | Agreed IRPD release scope delivered: four legislative instruments, Meetings/Events, RBAC, audit, referrals, documents, alerts, reporting, API |
 | **Schedule** | 🟢 Green | Live in production on 10 December 2026; hypercare commenced |
 | **Quality** | 🟢 Green | 1,227 tests passed locally (full suite, Python 3.15.2); GitHub Actions run #197 green; lint, format, system check and migration drift clean |
-| **Security** | 🟡 Amber | Strong controls in place; HSTS absent at live verification, API docs exposure to confirm, vulnerability scanning and LDAP certificate validation outstanding |
+| **Security** | 🟡 Amber | Strong controls in place; HSTS pending proxy deploy, API docs exposure to confirm, dependency audit clean but secret scanning and LDAP certificate validation outstanding |
 | **Operations** | 🟡 Amber | Service live and reachable; backup/restore record, monitoring confirmation and a logrotate fix outstanding |
 | **Benefits** | 🟡 Amber | Benefits framework defined; baseline data still to be collected |
 | **Overall** | 🟢 **Green** | **Live** — external verification complete; documentary sign-offs and hypercare actions in progress |
@@ -197,7 +197,7 @@ The full register, with likelihood, impact, score, mitigation and review date, i
 | A-05 | Run the full test suite in CI on the release commit | Technical Lead | Hypercare week 1 | Done — run #197 green on `00d39d2` |
 | A-06 | Confirm worker and timer are enabled and monitored | Operations | Hypercare week 1 | Confirm |
 | A-07 | Remove or secure local database dumps and CSVs | DBA / Technical Lead | Hypercare week 1 | Open |
-| A-08 | Schedule dependency and secret scanning | Security | Hypercare | Open |
+| A-08 | Schedule dependency and secret scanning | Security | Hypercare | Dependency scanning added (`uv audit`); secret scanning still open |
 | A-09 | Collect baseline KPI data | Business Owner | Cutover + 2 weeks | Open |
 | A-10 | Close or accept live findings O-01, O-02 and O-04 | ICT / Security | Hypercare week 2 | O-01/O-02 mitigation implemented — pending deployment; O-04 open |
 | A-11 | Annex Document 10 (live verification) and raw capture | Technical Lead | Done | Complete |

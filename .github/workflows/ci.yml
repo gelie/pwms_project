@@ -65,6 +65,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
+          version: "0.13.13"
           # The project is pinned to Python 3.15; let uv fetch and manage
           # an interpreter that ships with headers (the runner's system
           # python3 may not).
@@ -72,6 +73,19 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --frozen
+
+      # requirements.txt is a generated Dependabot manifest. Regenerate it from
+      # the lockfile and fail if it drifted, so alerts cannot be raised against
+      # versions that the application no longer uses.
+      - name: requirements.txt is up to date
+        run: |
+          uv export --format requirements.txt --offline -o requirements.txt >/dev/null
+          git diff --exit-code -- requirements.txt
+
+      # Audit the locked dependency set against OSV (the advisory source behind
+      # Dependabot). A known vulnerability is a hard failure.
+      - name: Dependency audit (OSV)
+        run: uv audit --locked
 
       # Lint and formatting are hard gates: the codebase is clean here, so a
       # regression should fail the build immediately.
@@ -112,6 +126,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
+          version: "0.13.13"
           python-version: "3.15"
 
       - name: Install dependencies
@@ -174,6 +189,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
+          version: "0.13.13"
 
       - name: Install Python ${{ matrix.python-version }}
         run: uv python install ${{ matrix.python-version }}

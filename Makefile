@@ -3,7 +3,8 @@
 # CI (.github/workflows/ci.yml) is the source of truth; these targets exist so a
 # developer can reproduce a CI failure locally without reading the workflow file.
 
-.PHONY: help install lint lint-fix format migrate-check test coverage check clean
+.PHONY: help install lint lint-fix format migrate-check test coverage check clean \
+	requirements requirements-check audit
 
 UV ?= uv
 MANAGE := $(UV) run python manage.py test
@@ -25,6 +26,16 @@ lint-fix: ## Apply ruff's safe fixes and formatting
 
 format: ## Format the codebase
 	$(UV) run ruff format src/pwms
+
+requirements: ## Regenerate requirements.txt from uv.lock
+	$(UV) export --format requirements.txt --offline -o requirements.txt
+
+requirements-check: ## Fail if requirements.txt is stale
+	$(UV) export --format requirements.txt --offline -o requirements.txt >/dev/null
+	git diff --exit-code -- requirements.txt
+
+audit: ## Audit locked dependencies against OSV
+	$(UV) audit --locked
 
 migrate-check: ## Fail if a model change has no migration
 	$(UV) run python manage.py makemigrations --check --dry-run
@@ -60,7 +71,7 @@ coverage: ## Run the suite under coverage and print a report
 		pwms.tests_transitions
 	$(UV) run coverage report --show-missing
 
-check: lint migrate-check test ## Everything CI runs, in order
+check: lint requirements-check audit migrate-check test ## Everything CI runs, in order
 
 run-worker: ## Run the background task worker with auto‑restart
 	./run_worker.sh
