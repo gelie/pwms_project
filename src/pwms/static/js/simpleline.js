@@ -197,12 +197,100 @@ SOFTWARE.
     }
   }
   
+  /** Tokenise numbers, parentheses and the four arithmetic operators. */
+  function tokenizeExpression(expression) {
+    const tokens = [];
+    const token = /\s*(\d+(?:\.\d+)?|\.\d+|[()+\-*/])/y;
+    let index = 0;
+    while (index < expression.length) {
+      token.lastIndex = index;
+      const match = token.exec(expression);
+      if (!match) {
+        if (/^\s*$/.test(expression.slice(index))) {
+          break;
+        }
+        throw new Error(`Unsupported calc expression: ${expression}`);
+      }
+      tokens.push(match[1]);
+      index = token.lastIndex;
+    }
+    return tokens;
+  }
+
   /**
-   * 
-   * @param {*} expression 
-   * @param {*} el_ctx 
-   * @param {*} ctx 
-   * @returns 
+   * Evaluate the arithmetic produced by {@link convertAllInStr} without eval.
+   * The converted expression only contains numbers, parentheses and + - * /.
+   */
+  function evaluateExpression(expression) {
+    const tokens = tokenizeExpression(expression);
+    let index = 0;
+
+    function peek() {
+      return tokens[index];
+    }
+
+    function take() {
+      return tokens[index++];
+    }
+
+    function parseFactor() {
+      const token = peek();
+      if (token === "+") {
+        take();
+        return parseFactor();
+      }
+      if (token === "-") {
+        take();
+        return -parseFactor();
+      }
+      if (token === "(") {
+        take();
+        const value = parseSum();
+        if (take() !== ")") {
+          throw new Error("Unbalanced parentheses");
+        }
+        return value;
+      }
+      if (token === undefined || !/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(token)) {
+        throw new Error(`Unsupported calc expression: ${expression}`);
+      }
+      return parseFloat(take());
+    }
+
+    function parseProduct() {
+      let value = parseFactor();
+      while (peek() === "*" || peek() === "/") {
+        const op = take();
+        const rhs = parseFactor();
+        value = op === "*" ? value * rhs : value / rhs;
+      }
+      return value;
+    }
+
+    function parseSum() {
+      let value = parseProduct();
+      while (peek() === "+" || peek() === "-") {
+        const op = take();
+        const rhs = parseProduct();
+        value = op === "+" ? value + rhs : value - rhs;
+      }
+      return value;
+    }
+
+    const value = parseSum();
+    if (index !== tokens.length) {
+      throw new Error(`Unsupported calc expression: ${expression}`);
+    }
+    return value;
+  }
+
+  /**
+   * Evaluate a converted CSS length expression against the element context.
+   *
+   * @param {*} expression
+   * @param {*} el_ctx
+   * @param {*} ctx
+   * @returns {number}
    */
   function calc(expression, el_ctx, ctx) {
     if (el_ctx === undefined) {ctx = calcCtx(); }
@@ -214,7 +302,7 @@ SOFTWARE.
       }
     }
   
-    return eval(convertAllInStr(expression, "px", ctx));
+    return evaluateExpression(convertAllInStr(expression, "px", ctx));
   }
   
 

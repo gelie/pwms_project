@@ -1,7 +1,7 @@
 # PWMS Go-Live Evidence and Management Pack
 
 **Document pack:** PWMS Go-Live Evidence and Management Pack
-**Version:** 1.8
+**Version:** 1.9
 **Status:** Live — post-deployment evidence pack
 **Date:** 10 December 2026
 **Owner:** PWMS Technical Lead
@@ -106,6 +106,7 @@ main artefacts are:
 | CI run evidence | [evidence/ci-run-197-48537528013.txt](./evidence/ci-run-197-48537528013.txt) | GitHub Actions run #197 success on `00d39d2` |
 | Dependency audit | [evidence/dependency-audit-2026-12-10.txt](./evidence/dependency-audit-2026-12-10.txt) | 59 Dependabot alerts traced to stale export; post-fix scans clean |
 | CodeQL remediation | [evidence/code-scanning-2026-12-10.txt](./evidence/code-scanning-2026-12-10.txt) | Stack-trace, DOM-XSS, logging and workflow-permission findings fixed |
+| CSP eval removal | [evidence/csp-eval-fix-2026-12-10.txt](./evidence/csp-eval-fix-2026-12-10.txt) | `simpleline.js` no longer uses `eval()`; strict CSP retained |
 
 ---
 
@@ -199,6 +200,7 @@ remain the responsibility of the named owners.
 | 1.6 | 10 Dec 2026 | PWMS Technical Lead | Recorded dependency audit: 59 Dependabot alerts traced to a stale export; regenerated requirements.txt and added audit/freshness gates |
 | 1.7 | 10 Dec 2026 | PWMS Technical Lead | Recorded CodeQL remediation: stack-trace, DOM-XSS, logging and workflow-permission findings fixed |
 | 1.8 | 10 Dec 2026 | PWMS Technical Lead | Added log-injection fix and extended-suite confirmation |
+| 1.9 | 10 Dec 2026 | PWMS Technical Lead | Recorded CSP remediation: removed `eval()` from `simpleline.js` |
 
 ### 7.2 Approval status
 

@@ -2,7 +2,7 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 05 — Risk and Issue Register
-**Version:** 1.8
+**Version:** 1.9
 **Date:** 10 December 2026
 **Status:** Live — hypercare
 **Owner:** PWMS Technical Lead
@@ -92,6 +92,7 @@ Scores below show **current residual** exposure after the stated mitigation.
 | I-09 | CI warns that `actions/checkout@v4`, `actions/upload-artifact@v4` and `astral-sh/setup-uv@v5` target deprecated Node.js 20 | 10 Dec 2026 | Low | Actions forced onto Node.js 24; may break on a future runner change | Updated to `checkout@v7.0.1`, `upload-artifact@v7.0.2`, `setup-uv@v10.4.2` (all `node24`) | Technical Lead | **Closed** — CI run #198 on `0ba52ad` green; no annotations |
 | I-10 | Dependabot raised 59 alerts (8 critical, 33 high, 18 moderate) because `requirements.txt` had drifted from `uv.lock` | 10 Dec 2026 | High | Stale pins included Pillow 12.3.0, certifi 2026.7.22 and Brotli 1.2.0; several Pillow advisories allow memory corruption or RCE | Regenerated `requirements.txt` from `uv.lock`; added CI dependency-audit and requirements-freshness gates; both scanners now clean | Technical Lead | **Closed** — `uv audit` and OSV report 0 vulnerabilities |
 | I-11 | CodeQL flagged two stack-trace exposures, a DOM-XSS sink, clear-text logging of user fields, a log-injection warning, and missing workflow permissions | 10 Dec 2026 | High | Exception details and personal data could reach clients/logs; rich-text editor parsed stored HTML | Generic error responses, log only user id/count, remove the user bill number from the warning, seed the editor from server-sanitised DOM, and declare `permissions: contents: read` | Technical Lead | **Closed** — default and extended CodeQL reruns: Python 0, Actions 0, tracked JavaScript 0 |
+| I-12 | Production CSP blocked `simpleline.js` because `calc()` used `eval()` | 10 Dec 2026 | High | Workflow status arrows failed to draw; console logged `EvalError` | Replaced `eval()` with a tokenizer and arithmetic parser; CSP remains strict | Technical Lead | **Closed** — parser unit-tested; CodeQL JavaScript 0 tracked findings |
 
 ---
 
@@ -163,3 +164,4 @@ tolerated for the go-live.
 | 1.6 | 10 Dec 2026 | Closed I-09: CI run #198 green on `0ba52ad` with no annotations | Technical Lead |
 | 1.7 | 10 Dec 2026 | Closed I-10: regenerated requirements.txt from uv.lock; added dependency audit and freshness gates; R-09 partially mitigated | Technical Lead |
 | 1.8 | 10 Dec 2026 | Closed I-11: fixed CodeQL stack-trace, DOM-XSS, logging and workflow-permission findings | Technical Lead |
+| 1.9 | 10 Dec 2026 | Closed I-12: removed eval from simpleline.js and replaced it with a safe arithmetic parser | Technical Lead |

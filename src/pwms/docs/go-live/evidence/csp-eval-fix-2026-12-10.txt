@@ -1,0 +1,67 @@
+PWMS — CSP / SIMPLELINE EVAL REMEDIATION
+========================================
+
+Date        : 2026-12-10
+Environment : Production (https://workflows.parliament.gov.za/)
+File        : src/pwms/static/js/simpleline.js
+
+Symptom
+-------
+The workflow-status arrows failed to draw on the production detail page. The
+browser console repeated:
+
+    Uncaught EvalError: Evaluating a string as JavaScript violates the following
+    Content Security Policy directive because 'unsafe-eval' is not an allowed
+    source of script: script-src 'self' 'nonce-...'
+
+    at calc (simpleline.js:217)
+    at SimpleLine.update (simpleline.js:615)
+
+Root cause
+----------
+`simpleline.js` is derived from the `csscalc` helper and evaluated converted CSS
+length expressions with `eval()`. The production CSP is intentionally strict
+(`script-src 'self' 'nonce-...'`, no `unsafe-eval`), so the browser refused.
+
+The only call in this application is `calc(this.specs.stroke)`, with values such
+as `"3px"` and `"4px"`. `convertAllInStr` turns those into plain numbers, but the
+library still went through `eval`.
+
+Fix
+---
+Replaced `eval()` with a small tokenizer and recursive-descent arithmetic
+parser. It supports:
+
+- integers and decimals (including leading-dot decimals such as `.5`);
+- parentheses;
+- unary `+` and `-`;
+- `*` and `/`, then `+` and `-`, with normal precedence.
+
+Anything else is rejected with an error rather than executed. The CSP was **not**
+relaxed; `unsafe-eval` remains disabled.
+
+Validation
+----------
+- `grep` over `src/pwms/static/**/*.js`: no `eval(...)` or `new Function(...)`
+  remains.
+- Parser unit checks run under QuickJS:
+
+    "3" -> 3
+    "4" -> 4
+    "10 - 2 * 3" -> 4
+    "(10 - 2) * 3 / 4" -> 6
+    "-2 + 5" -> 3
+    "0.5 + .5" -> 1
+    "alert(1)" -> rejected
+
+- CodeQL 2.27.6 JavaScript analysis: 0 tracked findings.
+
+Deployment note
+---------------
+The fix is a client asset change; the production deployment must collect the new
+`simpleline.js` (`uv run python manage.py collectstatic --noinput` or the normal
+release process) and reload/refresh clients. No CSP change is required.
+
+Production serves `/static/` with a 30-day `immutable` cache, so `base.html`
+imports the module as `simpleline.js?v=20261210`. The changed URL bypasses an
+already-cached copy; bump the query string on the next change to this file.
