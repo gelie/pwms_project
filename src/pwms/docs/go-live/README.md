@@ -1,7 +1,7 @@
 # PWMS Go-Live Evidence and Management Pack
 
 **Document pack:** PWMS Go-Live Evidence and Management Pack
-**Version:** 1.4
+**Version:** 1.5
 **Status:** Live — post-deployment evidence pack
 **Date:** 10 December 2026
 **Owner:** PWMS Technical Lead
@@ -50,6 +50,8 @@ signatories**, not claims made by this pack. Their status is tracked in
 **Automated gate:** GitHub Actions run **#197** on commit `00d39d2` completed
 **successfully** on 10 December 2026 — lint, migration drift/apply and the full
 test suite all passed. Evidence: [CI run record](./evidence/ci-run-197-48537528013.txt).
+Run **#198** on `0ba52ad` then confirmed the Node 24 action update with no
+annotations.
 
 ---
 
@@ -186,6 +188,7 @@ remain the responsibility of the named owners.
 | 1.2 | 10 Dec 2026 | PWMS Technical Lead | Added HSTS/proxy-header and `server_tokens` remediation; updated risk and checklist status |
 | 1.3 | 10 Dec 2026 | PWMS Technical Lead | Python 3.15.2 upgrade: full 1,227-test suite passes locally; R-07 closed |
 | 1.4 | 10 Dec 2026 | PWMS Technical Lead | Recorded successful GitHub Actions run #197 and advanced the evidence baseline to `00d39d2` |
+| 1.5 | 10 Dec 2026 | PWMS Technical Lead | Confirmed Node 24 action update with CI run #198 (no annotations); I-09 closed |
 
 ### 7.2 Approval status
 

@@ -238,10 +238,9 @@ See [Technical Stack](src/pwms/docs/Technical%20Stack.md#testing).
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and
 pull request, in order of cost:
 
-Latest run: **#197 on `00d39d2` — success** (10 December 2026): lint, migrations
-and the full test suite all passed. The workflow actions were then updated to
-Node 24 releases (`checkout@v7.0.1`, `upload-artifact@v7.0.2`,
-`setup-uv@v10.4.2`); the next run confirms that maintenance change.
+Latest run: **#198 on `0ba52ad` — success** (10 December 2026): lint, migrations
+and the full test suite passed, with no annotations. The Node 24 action update
+(`checkout@v7.0.1`, `upload-artifact@v7.0.2`, `setup-uv@v10.4.2`) is confirmed.
 
 1. **Lint** — `ruff check` and `ruff format --check`.
 2. **Migrations** — `makemigrations --check --dry-run` (models must not have

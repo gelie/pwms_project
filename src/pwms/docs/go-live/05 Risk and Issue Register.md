@@ -2,7 +2,7 @@
 
 **Project:** Parliamentary Workflow Management System (PWMS)
 **Document:** 05 — Risk and Issue Register
-**Version:** 1.5
+**Version:** 1.6
 **Date:** 10 December 2026
 **Status:** Live — hypercare
 **Owner:** PWMS Technical Lead
@@ -89,7 +89,7 @@ Scores below show **current residual** exposure after the stated mitigation.
 | I-06 | HSTS header absent at live verification | 10 Dec 2026 | Medium | Browsers not instructed to enforce HTTPS | Proxy config prepared; deploy and verify | ICT / Security | Mitigation implemented — pending deployment |
 | I-07 | `/api/v1/docs` returns `200` without authentication | 10 Dec 2026 | Medium | API surface is discoverable | Restrict at the proxy or accept formally | Security Officer | Open |
 | I-08 | `Server: nginx/1.20.1` discloses the proxy version | 10 Dec 2026 | Low | Minor reconnaissance aid | `server_tokens off;` prepared; deploy and verify | ICT Operations | Mitigation implemented — pending deployment |
-| I-09 | CI warns that `actions/checkout@v4`, `actions/upload-artifact@v4` and `astral-sh/setup-uv@v5` target deprecated Node.js 20 | 10 Dec 2026 | Low | Actions forced onto Node.js 24; may break on a future runner change | Updated to `checkout@v7.0.1`, `upload-artifact@v7.0.2`, `setup-uv@v10.4.2` (all `node24`); confirm on the next CI run | Technical Lead | Fixed — pending CI confirmation |
+| I-09 | CI warns that `actions/checkout@v4`, `actions/upload-artifact@v4` and `astral-sh/setup-uv@v5` target deprecated Node.js 20 | 10 Dec 2026 | Low | Actions forced onto Node.js 24; may break on a future runner change | Updated to `checkout@v7.0.1`, `upload-artifact@v7.0.2`, `setup-uv@v10.4.2` (all `node24`) | Technical Lead | **Closed** — CI run #198 on `0ba52ad` green; no annotations |
 
 ---
 
@@ -158,3 +158,4 @@ tolerated for the go-live.
 | 1.3 | 10 Dec 2026 | Closed R-07/I-01: Python 3.15.2 runs the full 1,227-test suite locally | Technical Lead |
 | 1.4 | 10 Dec 2026 | Recorded CI run #197 success; added Node.js 20 action-deprecation issue I-09 | Technical Lead |
 | 1.5 | 10 Dec 2026 | Updated CI actions to Node 24 releases (checkout v7.0.1, upload-artifact v7.0.2, setup-uv v10.4.2) | Technical Lead |
+| 1.6 | 10 Dec 2026 | Closed I-09: CI run #198 green on `0ba52ad` with no annotations | Technical Lead |
