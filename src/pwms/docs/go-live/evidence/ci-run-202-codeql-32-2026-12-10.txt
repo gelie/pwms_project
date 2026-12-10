@@ -1,0 +1,91 @@
+PWMS — GITHUB ACTIONS CI AND CODEQL RUNS — EVIDENCE
+===================================================
+
+Repository : gelie/pwms_project
+Commit     : c35294bb84e959b8a1d1d5ab8e120094acf3ab05
+Commit subject: Remove eval from simpleline.js to comply with CSP
+Branch     : main
+Actor      : gelie
+Date       : 10 December 2026
+Purpose    : Confirm that the CSP `eval` remediation and the earlier security
+             fixes pass both the CI gate and the CodeQL analyses on the same
+             release commit.
+
+-------------------------------------------------------------------------------
+1. CI WORKFLOW
+-------------------------------------------------------------------------------
+
+Workflow   : CI (.github/workflows/ci.yml)
+Run        : #202
+Run ID     : 48563230669
+Event      : push
+Started    : 2026-12-10T14:03:24Z
+Completed  : 2026-12-10T14:07:10Z
+Conclusion : success
+Run URL    : https://github.com/gelie/pwms_project/actions/runs/48563230669
+
+Jobs
+----
+| Job                          | Result  | Started              | Completed            |
+| ---------------------------- | ------- | -------------------- | -------------------- |
+| Lint (ruff)                  | success | 2026-12-10T14:03:27Z | 2026-12-10T14:03:54Z |
+| Migrations up to date        | success | 2026-12-10T14:03:27Z | 2026-12-10T14:04:49Z |
+| Tests (Python 3.15)          | success | 2026-12-10T14:03:26Z | 2026-12-10T14:07:09Z |
+
+Successful steps included:
+
+- `requirements.txt is up to date` (requirements-freshness gate)
+- `Dependency audit (OSV)` (0 vulnerabilities)
+- `ruff check`
+- `ruff format --check`
+- `makemigrations --check --dry-run`
+- `migrate --no-input`
+- full test suite (the workflow's 24-label set)
+- coverage report
+- upload coverage artefact
+
+Annotations: none (`[]` from all three check-run annotation endpoints). The
+Node.js 20 deprecation warning recorded against earlier runs is gone because the
+actions were updated to `checkout@v7.0.1`, `upload-artifact@v7.0.2` and
+`setup-uv@v10.4.2`.
+
+-------------------------------------------------------------------------------
+2. CODEQL CODE SCANNING
+-------------------------------------------------------------------------------
+
+Workflow   : Push on main (GitHub CodeQL)
+Run        : #32
+Run ID     : 48563230144
+Event      : push
+Started    : 2026-12-10T14:03:25Z
+Conclusion : success
+Run URL    : https://github.com/gelie/pwms_project/actions/runs/48563230144
+
+Jobs
+----
+| Job                             | Result  | Started              | Completed            |
+| ------------------------------- | ------- | -------------------- | -------------------- |
+| Analyze (javascript-typescript) | success | 2026-12-10T14:03:27Z | 2026-12-10T14:04:28Z |
+| Analyze (actions)               | success | 2026-12-10T14:03:28Z | 2026-12-10T14:04:08Z |
+| Analyze (python)                | success | 2026-12-10T14:03:28Z | 2026-12-10T14:04:43Z |
+
+All three analyses completed without error. This is the authoritative
+confirmation that the repository's committed code carries no open CodeQL
+findings in the languages scanned (Python, JavaScript/TypeScript and GitHub
+Actions), complementing the local CodeQL 2.27.6 rerun recorded in
+`code-scanning-2026-12-10.txt`.
+
+-------------------------------------------------------------------------------
+3. SOURCE
+-------------------------------------------------------------------------------
+
+GitHub Actions REST API:
+
+- Run endpoint:  `/repos/gelie/pwms_project/actions/runs/48563230669`
+- Jobs endpoint: `/repos/gelie/pwms_project/actions/runs/48563230669/jobs`
+- Run endpoint:  `/repos/gelie/pwms_project/actions/runs/48563230144`
+- Jobs endpoint: `/repos/gelie/pwms_project/actions/runs/48563230144/jobs`
+- Check-run annotation endpoints for jobs 149210907287, 149210907796 and
+  149210908041 — all returned an empty annotation list.
+
+Retrieved 10 December 2026 after both runs completed.

@@ -75,6 +75,7 @@ The report distinguishes four evidence states throughout:
 | Commit | `00d39d2990a83b9c7a9d0d481d77ce8617e3df6f` |
 | Commit date | 10 December 2026 |
 | CI run | #197 (`48537528013`) — **success** |
+| Latest CI-verified commit | `c35294bb84e959b8a1d1d5ab8e120094acf3ab05` — CI run #202 (`48563230669`) and CodeQL run #32 (`48563230144`), both **success** |
 | Application version | `0.1.0` (`pyproject.toml`) |
 | Django | 6.1.3 |
 | Python (evidence host) | 3.15.2 |
@@ -101,6 +102,8 @@ environment. The results below are the observed output, not a target.
 | E-10 | Dependency audit after regenerating `requirements.txt` | `uv audit --locked`: **0 vulnerabilities** in 90 packages; OSV scan: **0**; `pip-audit`: **no known vulnerabilities** |
 | E-11 | Local CodeQL 2.27.6 rerun after code fixes (default + extended suites) | Python: **0**; GitHub Actions: **0**; tracked JavaScript: **0** |
 | E-12 | CSP/`simpleline.js` remediation | `eval()` removed; parser unit checks pass; no `eval`/`new Function` remains in tracked JavaScript |
+| E-13 | GitHub Actions CI run #202 on `c35294b` | `success` — requirements-freshness, OSV dependency audit, Lint (ruff), Migrations up to date and Tests (Python 3.15) all passed; no annotations ([evidence](./evidence/ci-run-202-codeql-32-2026-12-10.txt)) |
+| E-14 | Hosted CodeQL run #32 on `c35294b` | `success` — Analyze (python), Analyze (javascript-typescript) and Analyze (actions) all completed |
 
 The exact test label set for E-06 is:
 
@@ -399,7 +402,8 @@ The command inventory is reproduced in §8.4.
 | Lint | `ruff check src/pwms` | Pass | CI hard gate |
 | Format | `ruff format --check src/pwms` | Pass | CI hard gate |
 | Tests | 24 labels | 1,227 passed | Full local suite and CI |
-| CI run | GitHub Actions #197 on `00d39d2` | Success | Lint, migrations and tests |
+| CI run | GitHub Actions #197 on `00d39d2` and #202 on `c35294b` | Success | Lint, migrations, dependency audit and tests |
+| CodeQL | Hosted run #32 on `c35294b` | Success | Python, JavaScript/TypeScript and Actions analyses |
 | Migration apply | `migrate --no-input` | Configured in CI | CI hard gate |
 
 The CI workflow is [`.github/workflows/ci.yml`](../../../../.github/workflows/ci.yml).
@@ -714,6 +718,7 @@ Training delivery and attendance are tracked in
 | EV-24 | Dependency audit and Dependabot remediation | `src/pwms/docs/go-live/evidence/dependency-audit-2026-12-10.txt` (SHA-256 `652ef60f…01f8`) | Technical Lead | 59 Dependabot alerts traced to stale export; post-fix scans clean |
 | EV-25 | CodeQL code-scanning remediation | `src/pwms/docs/go-live/evidence/code-scanning-2026-12-10.txt` (SHA-256 `c6982119…da27`) | Technical Lead | Stack-trace, DOM-XSS, logging, log-injection and workflow-permission findings fixed; default and extended scans clean |
 | EV-26 | CSP/`simpleline.js` remediation | `src/pwms/docs/go-live/evidence/csp-eval-fix-2026-12-10.txt` (SHA-256 `3495ee44…9958`) | Technical Lead | `eval()` removed; arithmetic parser unit-tested; cache-busted import; CSP unchanged |
+| EV-27 | Final CI and CodeQL runs | `src/pwms/docs/go-live/evidence/ci-run-202-codeql-32-2026-12-10.txt` (SHA-256 `ffcdd5fd…15ba6`) | Technical Lead | CI run #202 and CodeQL run #32 success on `c35294b`; no annotations |
 
 ---
 
@@ -770,3 +775,4 @@ representation of the release at the stated baseline.
 8. Dependency audit and Dependabot remediation record (0 vulnerabilities after fix).
 9. CodeQL code-scanning remediation record (Python/Actions/tracked JS clean).
 10. CSP/`simpleline.js` eval-removal record.
+11. CI run #202 and CodeQL run #32 record on the final release commit `c35294b`.

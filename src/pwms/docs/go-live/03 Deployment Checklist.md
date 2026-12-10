@@ -120,8 +120,11 @@ Run from `/opt/pwms`:
 - [ ] `./.venv/bin/ruff check src/pwms` → expected: `All checks passed!`
 - [ ] `./.venv/bin/ruff format --check src/pwms` → expected: files formatted
 - [x] Full test suite passes in CI on the release commit (not on the production
-      host). CI run: **#197**, <https://github.com/gelie/pwms_project/actions/runs/48537528013>
-      — success on `00d39d2`, 10 Dec 2026.
+      host). CI run: **#202**, <https://github.com/gelie/pwms_project/actions/runs/48563230669>
+      — success on `c35294b`, 10 Dec 2026 (earlier confirmation: run #197 on `00d39d2`).
+- [x] CodeQL code scanning is green on the release commit. Run: **#32**,
+      <https://github.com/gelie/pwms_project/actions/runs/48563230144> — Python,
+      JavaScript/TypeScript and Actions analyses success on `c35294b`.
 - [ ] Evidence host runs Python 3.15.2 (or a later patch) and `.venv/bin/python -c "import oracledb"` succeeds.
 - [ ] No test exclusion: the full 1,227-test suite passes locally; R-07 is closed
       (see Evidence Report §3.3).

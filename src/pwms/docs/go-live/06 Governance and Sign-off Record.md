@@ -78,6 +78,7 @@ condition, owner and due date are recorded in the decision log.
 | D-06 |  | Approve the change record for production | CAB needs the release scope and rollback | CAB | Proposed |
 | D-07 | 10 Dec 2026 | Record that PWMS is live in production | External verification at 09:33 UTC confirmed HTTPS availability, sign-in page, TLS certificate, headers and API docs | Technical Lead (verification) | Recorded — see Document 10 |
 | D-08 | 10 Dec 2026 | Record the automated quality gate | GitHub Actions run #197 on `00d39d2` passed lint, migrations and tests | Technical Lead | Recorded — see Document 02 |
+| D-09 | 10 Dec 2026 | Record the final release gate | GitHub Actions run #202 and CodeQL run #32 on `c35294b` both succeeded (Python, JavaScript/TypeScript and Actions clean) | Technical Lead | Recorded — see Document 02 |
 
 ---
 

@@ -1,12 +1,13 @@
 # PWMS Go-Live Evidence and Management Pack
 
 **Document pack:** PWMS Go-Live Evidence and Management Pack
-**Version:** 1.9
+**Version:** 2.0
 **Status:** Live — post-deployment evidence pack
 **Date:** 10 December 2026
 **Owner:** PWMS Technical Lead
 **Classification:** Internal — Official
 **Baseline commit:** `00d39d2990a83b9c7a9d0d481d77ce8617e3df6f` (`main`)
+**Latest CI-verified commit:** `c35294bb84e959b8a1d1d5ab8e120094acf3ab05` (`main`) — CI run #202 and CodeQL run #32, both success
 **Production observation:** `c6ea620` (service verified live before the `00d39d2` configuration was deployed)
 **Application version:** `0.1.0`
 
@@ -58,6 +59,14 @@ A local CodeQL 2.27.6 rerun after the security fixes reports **0** Python, **0**
 Actions and **0** tracked-JavaScript findings under both the default and
 extended query suites.
 
+That local result was then confirmed on the hosted service. The final release
+commit **`c35294b`** (the CSP `eval` removal) passed **CI run #202** — the
+requirements-freshness gate, OSV dependency audit, lint, migrations and the full
+Python 3.15 test suite — and **CodeQL run #32** completed its Python,
+JavaScript/TypeScript and Actions analyses successfully, all with no
+annotations. Evidence:
+[CI #202 / CodeQL #32 record](./evidence/ci-run-202-codeql-32-2026-12-10.txt).
+
 ---
 
 ## 3. Pack contents
@@ -104,6 +113,7 @@ main artefacts are:
 | Reverse proxy remediation | [`deploy/nginx/pwms.conf.example`](../../../../deploy/nginx/pwms.conf.example), [`deploy/nginx/README.md`](../../../../deploy/nginx/README.md) | HSTS, `X-Forwarded-Proto` preservation and `server_tokens off` |
 | Full test-suite evidence | [evidence/test-suite-2026-12-10.txt](./evidence/test-suite-2026-12-10.txt) | 1,227 tests passed on Python 3.15.2; R-07 closed |
 | CI run evidence | [evidence/ci-run-197-48537528013.txt](./evidence/ci-run-197-48537528013.txt) | GitHub Actions run #197 success on `00d39d2` |
+| Final CI and CodeQL runs | [evidence/ci-run-202-codeql-32-2026-12-10.txt](./evidence/ci-run-202-codeql-32-2026-12-10.txt) | CI run #202 and CodeQL run #32 success on `c35294b` |
 | Dependency audit | [evidence/dependency-audit-2026-12-10.txt](./evidence/dependency-audit-2026-12-10.txt) | 59 Dependabot alerts traced to stale export; post-fix scans clean |
 | CodeQL remediation | [evidence/code-scanning-2026-12-10.txt](./evidence/code-scanning-2026-12-10.txt) | Stack-trace, DOM-XSS, logging and workflow-permission findings fixed |
 | CSP eval removal | [evidence/csp-eval-fix-2026-12-10.txt](./evidence/csp-eval-fix-2026-12-10.txt) | `simpleline.js` no longer uses `eval()`; strict CSP retained |
@@ -124,7 +134,7 @@ baseline commit above. The commands and full results are in
 | Lint | `ruff check src/pwms` | **Pass** — all checks passed |
 | Format | `ruff format --check src/pwms` | **Pass** — 330 files already formatted |
 | Automated tests | 24 test labels | **1,227 tests passed** in 550.6 s (Python 3.15.2) |
-| GitHub Actions CI | Run #197 on `00d39d2`, 10 Dec 2026 | **Success** — lint, migrations and tests |
+| GitHub Actions CI | Runs #197 on `00d39d2` and #202 on `c35294b`, 10 Dec 2026 | **Success** — lint, migrations and tests |
 | Migration files | `src/pwms/migrations/0*.py` | **73** migrations |
 | Test inventory | `def test_` across the suite | **1,227** test methods in **174** test classes |
 | Management commands | `src/pwms/management/commands/` | **32** commands |
@@ -201,6 +211,7 @@ remain the responsibility of the named owners.
 | 1.7 | 10 Dec 2026 | PWMS Technical Lead | Recorded CodeQL remediation: stack-trace, DOM-XSS, logging and workflow-permission findings fixed |
 | 1.8 | 10 Dec 2026 | PWMS Technical Lead | Added log-injection fix and extended-suite confirmation |
 | 1.9 | 10 Dec 2026 | PWMS Technical Lead | Recorded CSP remediation: removed `eval()` from `simpleline.js` |
+| 2.0 | 10 Dec 2026 | PWMS Technical Lead | Recorded CI run #202 and CodeQL run #32 success on `c35294b`; advanced the CI-verified commit |
 
 ### 7.2 Approval status
 

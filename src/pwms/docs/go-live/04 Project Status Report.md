@@ -17,7 +17,7 @@
 | --- | --- | --- |
 | **Scope** | 🟢 Green | Agreed IRPD release scope delivered: four legislative instruments, Meetings/Events, RBAC, audit, referrals, documents, alerts, reporting, API |
 | **Schedule** | 🟢 Green | Live in production on 10 December 2026; hypercare commenced |
-| **Quality** | 🟢 Green | 1,227 tests passed locally (full suite, Python 3.15.2); GitHub Actions run #197 green; lint, format, system check and migration drift clean |
+| **Quality** | 🟢 Green | 1,227 tests passed locally (full suite, Python 3.15.2); GitHub Actions run #202 on `c35294b` green; CodeQL run #32 clean; lint, format, system check and migration drift clean |
 | **Security** | 🟡 Amber | Strong controls in place; HSTS pending proxy deploy, API docs exposure to confirm, dependency and CodeQL scans clean but secret scanning and LDAP certificate validation outstanding |
 | **Operations** | 🟡 Amber | Service live and reachable; backup/restore record, monitoring confirmation and a logrotate fix outstanding |
 | **Benefits** | 🟡 Amber | Benefits framework defined; baseline data still to be collected |
@@ -103,7 +103,7 @@ through the change-control process in [Document 06](./06%20Governance%20and%20Si
 | Go/No-Go decision | Dec 2026 | 10 Dec 2026 | 🟢 Complete |
 | Production cutover | Dec 2026 / Jan 2027 | 10 Dec 2026 | 🟢 Complete — live |
 | Live service verification | Dec 2026 | 10 Dec 2026 09:33 UTC | 🟢 Complete |
-| CI green on `00d39d2` | Dec 2026 | 10 Dec 2026 — run #197 | 🟢 Complete |
+| CI green on `c35294b` | Dec 2026 | 10 Dec 2026 — run #202 and CodeQL #32 | 🟢 Complete |
 | Hypercare exit | +4 weeks | Jan 2027 (forecast) | 🟡 In progress |
 | Post-implementation review | +8 weeks | Feb 2027 (forecast) | ⚪ Not started |
 
@@ -127,12 +127,12 @@ further feature work is required for the current release.
 | Production deploy checks | 0 issues with production flags | 0 | 🟢 |
 | Migration files | 73 | — | 🟢 |
 | Coverage enforced | No | Yes (post-go-live) | 🟡 |
-| Full suite in CI | Configured | Green on release commit | 🟢 Green — run #197 on `00d39d2` |
+| Full suite in CI | Configured | Green on release commit | 🟢 Green — run #202 on `c35294b` |
 
 **Caveat (resolved).** The earlier Python 3.15.0b1/`oracledb` collection segfault
 is closed: the host now runs **Python 3.15.2**, `oracledb` imports cleanly, and
 the full **1,227-test** suite passes locally in 550.6 s. R-07 is closed. GitHub
-Actions run **#197** on `00d39d2` also passed lint, migrations and tests, so the
+Actions run **#197** on `00d39d2` and run **#202** on `c35294b` also passed lint, migrations and tests, so the
 CI gate is green.
 
 ---
@@ -194,7 +194,7 @@ The full register, with likelihood, impact, score, mitigation and review date, i
 | A-02 | Prepare `/etc/pwms/pwms.env` for production and dual-review | Technical Lead / ICT | T-2 days | Done — service live |
 | A-03 | Annex the pre-deployment backup and restore rehearsal record | DBA | Hypercare week 1 | Record to annex |
 | A-04 | Align logrotate unit names | Operations | Hypercare week 1 | Open |
-| A-05 | Run the full test suite in CI on the release commit | Technical Lead | Hypercare week 1 | Done — run #197 green on `00d39d2` |
+| A-05 | Run the full test suite in CI on the release commit | Technical Lead | Hypercare week 1 | Done — run #202 green on `c35294b`; CodeQL #32 clean |
 | A-06 | Confirm worker and timer are enabled and monitored | Operations | Hypercare week 1 | Confirm |
 | A-07 | Remove or secure local database dumps and CSVs | DBA / Technical Lead | Hypercare week 1 | Open |
 | A-08 | Schedule dependency and secret scanning | Security | Hypercare | Dependency scanning added (`uv audit`); secret scanning still open |
